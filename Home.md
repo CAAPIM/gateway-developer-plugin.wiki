@@ -42,7 +42,7 @@ In order to better understand the relationship between different files and artif
   * A `fat jar` is a *jar* file that also contains all the dependent *jars*. Similarly, a `gw7` file is a single file that contains the built *bundle* as well as all the *bundles* that it depends on. It is meant to be a single file that can be deployed to a Gateway in order to completely configure it.
 
 ## Dealing with Environment Configuration
-For more information on environment see [applying-environment.md](doc/applying-environment.md).
+For more information on environment see [Applying Environment](Applying-Environment).
 
 ## Gateway Developer Plugin additional Tasks
 The plugin adds the following tasks:
