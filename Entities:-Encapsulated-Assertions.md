@@ -1,4 +1,3 @@
-# Encapsulated Assertion Configuration
 This is a file containing the encapsulated assertions that are available in the gateway.
 The encapsulated assertions configuration file is expected to be in the `config` directory. It should be either `encass.yml` or `encass.json`.
 
