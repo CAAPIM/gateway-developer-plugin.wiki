@@ -17,7 +17,7 @@ The above example will create one JDBC Connection:
 * with name: `MySQL`
 * with driver class `com.mysql.jdbc.Driver`
 * with user `gateway`
-* referring to the stored password named `gateway` (see Stored Passwords documentation [here](stored-passwords.md))
+* referring to the stored password named `gateway` (see [Stored Passwords documentation](./Entities:-Stored-Passwords))
 * with minimum pool size `3` (this is the default value, if not specified)
 * with maximum pool size `15` (this is the default value, if not specified)
 * setting connection property EnableCancelTimeout to `true`
