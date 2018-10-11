@@ -1,2 +1,2 @@
 ## Entity Types
-* [Encapsulated Assertions](Entities: Encapsulated Assertions)
+* [Encapsulated Assertions](Entities:-Encapsulated-Assertions)
