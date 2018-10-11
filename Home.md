@@ -58,15 +58,15 @@ The Gateway solution directory (`src/main/Gateway` by default) expects the follo
 
 * Gateway Solutions Directory
   * `config`
-    * [services.yml - Services Configuration](doc/services.md#services-configuration)
-    * [encass.yml - Encapsulated Assertions Configuration](doc/encapsulated-assertions.md#encapsulated-assertion-configuration)
-    * [policy-backed-services.yml - Policy Backed Services Configuration](doc/policy-backed-services.md#policy-backed-services-configuration)
-    * [listen-ports.yml - Listen Ports Configuration](doc/listen-ports.md#listen-ports-configuration)
-    * [static.properties - Static Properties Configuration](doc/static-properties.md#static-properties-configuration)
-    * [env.properties - Environment Properties Configuration](doc/environment-properties.md#environment-properties-configuration)
-    * [stored-passwords.properties - Stored Passwords Configuration](doc/stored-passwords.md#stored-passwords-configuration)
-    * [jdbc-connections.yml- JDBC Connections Configuration](doc/jdbc-connections.md#jdbc-connections-configuration)
-    * [trusted-certs.yml - Trusted Certificates Configuration](doc/trusted-certs.md#trusted-certificates-configuration)
+    * [services.yml - Services Configuration](./Entities:-Services)
+    * [encass.yml - Encapsulated Assertions Configuration](./Entities:-Encapsulated-Assertions)
+    * [policy-backed-services.yml - Policy Backed Services Configuration](./Entities:-Policy-Backed-Services)
+    * [listen-ports.yml - Listen Ports Configuration](./Entities:-Listen-Ports)
+    * [static.properties - Static Properties Configuration](./Entities:-Static-Properties)
+    * [env.properties - Environment Properties Configuration](./Entities:-Environment-Properties)
+    * [stored-passwords.properties - Stored Passwords Configuration](./Entities:-Stored-Passwords)
+    * [jdbc-connections.yml- JDBC Connections Configuration](./Entities:-JDBC-Connections)
+    * [trusted-certs.yml - Trusted Certificates Configuration](./Entities:-Trusted-Certificates)
   * `policy`
     * The policy folder contains the different policies that are available. It can contain may subdirectories to help organize the policy.
 
