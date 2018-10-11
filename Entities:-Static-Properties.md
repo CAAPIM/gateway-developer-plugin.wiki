@@ -11,4 +11,4 @@ An example `static.properties` file might look like:
 ```
 
 # Environment
-Static Properties cannot be created using environment properties. Use [Environment Properties](environment-properties.md) instead
+Static Properties cannot be created using environment properties. Use [Environment Properties](./Entities:-Environment-Properties) instead
