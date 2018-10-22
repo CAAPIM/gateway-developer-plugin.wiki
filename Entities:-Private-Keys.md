@@ -22,7 +22,7 @@ The above example will create one private key:
 The same JSON representation would look like:
 ```json
 {
-  "trusted-certs-demo" : { 
+  "private-key-demo" : { 
      "algorithm": "RSA", 
      "keyPassword": "" 
   }
