@@ -6,7 +6,8 @@ In order to use this plugin add the following you your gradle file:
 
 ```groovy
 plugins {
-    id "com.ca.apim.Gateway.Gateway-developer-plugin" version "0.6.+"
+    id "com.ca.apim.gateway.gateway-developer-plugin" version "0.6.+"
+    id "com.ca.apim.gateway.gateway-export-plugin" version "0.6.+"
 }
 
 repositories {
@@ -14,11 +15,19 @@ repositories {
     // creator application that is bundled in the gw7 file.
     mavenCentral()
 }
+
+// The Gateway Connection Config is needed by the gateway-export plugin in order to export from a gateway
+GatewayConnection {
+    url = 'https://<gateway-host>:8443/restman'
+    folderPath = '/my-solution-folder'
+}
 ```
 
-After this is added run `./gradlew build` in order to build a bundle and deployment package from a gateway solution located in `src/main/Gateway`.
-The build will result in a deployment bundle and a deployment package in `build/gateway`
+After this is added run `./gradlew build` in order to build a bundle and deployment package from a gateway solution located in `src/main/Gateway`. 
+The build will result in a deployment bundle and a deployment package in `build/gateway`.
+Run `gradle export` in order to export a gateway solution into `src/main/Gateway`.
 
+# Gateway Developer Plugin
 ## What gets built
 ### Deployment Bundle
 The deployment bundle is a bundle that contains the policies and other deployment artifact in the `src/main/Gateway`. 
@@ -89,3 +98,65 @@ GatewaySourceConfig {
 }
 ```
 The above will make the solution directory `export/gateway/solution` and will put the built bundle file in `gateway` directory.
+
+# Gateway Export Plugin
+## Using the Gateway Developer Plugin
+The plugin adds the following tasks:
+
+### export-raw
+This will export a bundle from the gateway using the configuration from the GatewayConnection. It will save the exported bundle to: `build/gateway/<project-name>.raw.bundle`
+
+### sanitize-export
+This will sanitize an exported bundle. It will save the sanitized bundle to: `build/gateway/<project-name>.sanitized.bundle`
+
+### export
+This will export and explode the bundle to `src/main/gateway`. This can then be locally modified and checked into a version control repository.
+
+### clean-export
+This will delete everything in the `src/main/gateway` directory.
+
+## Customizing the Default Plugin Configuration
+You can customize the source solution directory location and the location to put the built bundle file by setting the `GatewaySourceConfig`. For example:
+```groovy
+GatewayExportConfig {
+    solutionDir = new File("export/gateway/solution")
+    rawBundle = new File("gateway/raw-bundle.bundle")
+    sanitizedBundle = new File("gateway/sanitized-bundle.bundle")
+}
+```
+The above will make the solution directory `export/gateway/solution`. It will put the raw bundle export file in `gateway/raw-bundle.bundle`. It will put the sanitized bundle file in `gateway/sanitized-bundle.bundle`.
+ 
+## Requiring Entities on Export
+You can require entities to export by adding them to the `GatewayExportConfig`. 
+For example, to force the export of:
+* listen ports with name `public-port` and `internal-access`
+* certificates: `finance`, `accounting`
+* JDBC Connection `app-db`
+
+Add the following to your `GatewayExportConfig`:
+ ```groovy
+ GatewayExportConfig {
+    exportEntities = [
+        listenPorts: [ "public-port", "internal-access" ],
+        certificates: [ "finance", "accounting" ],
+        jdbcConnections: [ "app-db" ]
+    ]
+ }
+ ```
+ 
+The following entities are available:
+* clusterProperties
+* identityProviders
+* jdbcConnections
+* listenPorts
+* privateKeys
+* passwords
+* certificates
+
+## Entities Not Exported
+There are some default entities that are not exported unless they are explicitly listed in the exportEntities:
+
+| Type          | Name          |
+| ------------- |-------------  |
+| Identity Provider | Internal Identity Provider |
+| Private Key      | *ssl* or *SSL*      |  
