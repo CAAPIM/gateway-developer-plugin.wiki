@@ -12,3 +12,4 @@
 * [Stored Passwords](./Entities:-Stored-Passwords)
 * [Trusted Certificates](./Entities:-Trusted-Certificates)
 * [Private Keys](./Entities:-Private-Keys)
+* [Cassandra Connections](./Entities:-Cassandra-Connections)
