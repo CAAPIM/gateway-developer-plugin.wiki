@@ -90,7 +90,8 @@ Context Variables can be set at any point within a policy by using the `Set Cont
 #### Service Properties
 Service properties are configured on a service itself. These are available within the policy for this service. When referring to them you must use the `service.property` prefix.
 ```yaml
-  solution/my-service.xml:
+  solution/my-service:
+    policy: solution/my-service.xml
     httpMethods:
     - GET
     url: "/my-service"
@@ -157,7 +158,8 @@ Sometimes a different environment will requires slightly different policy. For e
 In order to protect a backend or monetize an API you will need to apply a rate limit. This rate limit will likely be different depending on the environment. You can use a service property to provide the rate limit value.
 1. Create a service property for the rate limit. Make sure to use the ENV prefix for the variable name.
    * ```yaml
-       solution/my-service.xml:
+       solution/my-service:
+         policy: solution/my-service.xml
          httpMethods:
          - GET
          url: "/my-service"
