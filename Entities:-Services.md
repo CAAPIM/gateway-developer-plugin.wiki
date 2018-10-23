@@ -3,7 +3,8 @@ The service configuration file is expected to be in the `config` directory. It s
 
 An example `services.yml` file would look like:
 ```yaml
-  example project/example.xml:
+  example project/internal-service:
+    policy: example project/policy.xml
     httpMethods:
     - GET
     - POST
@@ -13,53 +14,56 @@ An example `services.yml` file would look like:
     properties:
       key: "value"
       key.1: "value.1"
-  example project/example-project.xml:
+  example project/external-service:
+    policy: example project/policy.xml
     httpMethods:
     - POST
     - PUT
     url: "/example-project"
   ```
-The above example will expose two services:
-* A service at `/example`
+The above example will expose two services using the same underlying policy:
+* A service called `internal-service` at `/example`
   * Using HTTP Method `GET`,`POST`, `PUT`, `DELETE` 
-  * Its policy coming from the policy file located at: `example project/example.xml`
+  * Its policy coming from the policy file located at: `example project/policy.xml`
   * Two service properties:
     * `key` = `value`
     * `key.1` = `value.1`
-* A service at `/example-project` 
+* A service called `external-service` at `/example-project` 
   * Using HTTP Method `POST`, `PUT` 
-  * Its policy coming from the policy file located at: `example project/example-project.xml`
+  * Its policy coming from the policy file located at: `example project/policy.xml`
 
 The above file has the following organization:
 ```yaml
-<path-to-policy-file>:
+<path-to-service-on-gateway>:
   <service-description>
 ```
-where `<service-description>` lists `httpMethods`, the `url` the service is exposed at and the `properties` it has.
+where `<service-description>` defines the `policy` that the service will use, lists `httpMethods`, the `url` the service is exposed at, and the `properties` it has.
 
 The same JSON representation would look like:
 ```json
 {
-  "example project/example.xml": {
-    "httpMethods": [
-      "GET",
-      "POST",
-      "PUT",
-      "DELETE"
-    ],
-    "url": "/example",
-    "properties": [
-      {"key":"value"},
-      {"key.1":"value.1"}
-    ]
-  },
-  "example project/example-project.xml": {
-    "httpMethods": [
-      "POST",
-      "PUT"
-    ],
-    "url": "/example-project"
-  }
+   "example project/internal-service": {
+      "policy": "example project/policy.xml",
+      "httpMethods": [
+         "GET",
+         "POST",
+         "PUT",
+         "DELETE"
+      ],
+      "url": "/example",
+      "properties": {
+         "key": "value",
+         "key.1": "value.1"
+      }
+   },
+   "example project/external-service": {
+      "policy": "example project/policy.xml",
+      "httpMethods": [
+         "POST",
+         "PUT"
+      ],
+      "url": "/example-project"
+   }
 }
 ```
 
