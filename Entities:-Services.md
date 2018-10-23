@@ -23,13 +23,13 @@ An example `services.yml` file would look like:
   ```
 The above example will expose two services using the same underlying policy:
 * A service called `internal-service` at `/example`
-  * Using HTTP Method `GET`,`POST`, `PUT`, `DELETE` 
+  * Using HTTP Methods `GET`,`POST`, `PUT`, `DELETE` 
   * Its policy coming from the policy file located at: `example project/policy.xml`
   * Two service properties:
     * `key` = `value`
     * `key.1` = `value.1`
 * A service called `external-service` at `/example-project` 
-  * Using HTTP Method `POST`, `PUT` 
+  * Using HTTP Methods `POST`, `PUT` 
   * Its policy coming from the policy file located at: `example project/policy.xml`
 
 The above file has the following organization:
