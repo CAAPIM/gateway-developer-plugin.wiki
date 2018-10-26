@@ -3,7 +3,7 @@ The environment properties configuration file is expected to be in the `config` 
 
 An example `env.properties` file might look like:
 ```properties
-  my-env-property=This is a properties value
+  gateway.my-env-property=This is a properties value
   another-property=\
     {"another":"properties",\
      "value":"0"\
@@ -70,14 +70,14 @@ Some examples of this include:
 ### Moving Environment to Variables
 The first step would be to use variables to reference environment information instead of hard coding it in. There are a few options for variables to use: Cluster Properties, Context Variables or Service Properties. No matter what option you use to refer to environment variables it is important to use a consistent naming convention.
 
-> Environment variables names ***must*** begin with **`ENV`**.
+> Context and Service Properties Environment variables names ***must*** begin with **`ENV`**.
 
-Doing so allows you to visible and simply distinguish what is an environment variable. It also makes it simpler for tools to find, expose, and apply environment values to the variables.
+Doing so allows you to visible and simply distinguish what is an environment variable. It also makes it simpler for tools to find, expose, and apply environment values to the variables. A Cluster property is considered an environment property by default, unless it is explicitly listed as a static property in a static.properties file. See [Static Properties](./Entities:-Static-Properties).
 
 Here are some more details on the different ways to define environment variables.
 
 #### Cluster Properties
-Cluster properties are properties that are available to all policies in your environment.  When referring to them you must use the `gateway` prefix: ```${gateway.ENV.my-global-property}```
+Cluster properties are properties that are available to all policies in your environment.  When referring to them you must use the `gateway` prefix: ```${gateway.my-global-property}```
 
 #### Context Variables
 Context Variables can be set at any point within a policy by using the `Set Context Variable Assertion`. They are usable only within policy after the line that they are declared on.
@@ -104,15 +104,17 @@ Using examples, lets see how you can use the different methods to provide enviro
 
 #### Using Cluster Properties to Provide a Routing URL
 The `Route via HTTP(S) Assertion` requires a routing url in order to know where to route to. You can use a Cluster Property to provide this routing URL.
-1. Create a Cluster Property for the API to route to. Make sure to use the ENV prefix for the property name.
+1. Create a Cluster Property for the API to route to. Make sure to use the `gateway.` prefix for the property name.
    * In `env.properties`:
      ```properties
-        my-api-url=http://my.api-url
+        gateway.my-api-url=http://my.api-url
      ```
-2. In your `Route via HTTP(S) Assertion` you can refer to the cluster property in the URL . Make sure to use the `gateway.ENV` prefix in order to refer to a cluster property that is also an environment variable.
+   * This will create a Cluster Property on the gateway called `my-api-url`.
+
+2. In your `Route via HTTP(S) Assertion` you can refer to the cluster property in the URL.
    * ```xml
      <L7p:HttpRoutingAssertion>
-         <L7p:ProtectedServiceUrl stringValue="${gateway.ENV.my-api-url}"/>
+         <L7p:ProtectedServiceUrl stringValue="${gateway.my-api-url}"/>
          ...
      ```
 
@@ -178,7 +180,7 @@ In order to protect a backend or monetize an API you will need to apply a rate l
 In order to provide values for environment properties to Gateways you can set environment properties on the Gateway Container.
 
 ### Examples
-To set a global (cluster) property named `my-api-url` to `http://example.com` set an environment parameter `ENV.PROPERTY.my-api-url=http://example.com` 
+To set a global (cluster) property named `my-api-url` to `http://example.com` set an environment parameter `ENV.PROPERTY.gateway.my-api-url=http://example.com` 
 
 To set a service property named `fast-mode` to `true` set an environment parameter `ENV.SERVICE_PROPERTY.fast-mode=true` 
 
