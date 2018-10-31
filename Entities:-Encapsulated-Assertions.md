@@ -3,7 +3,8 @@ The encapsulated assertions configuration file is expected to be in the `config`
 
 An example `encass.yml` file would look like:
 ```yaml
-  example project/encass-policy.xml:
+  encass-example:
+    policy: example project/encass-policy.xml
     arguments:
     - name: "hello"
       type: "string"
@@ -16,14 +17,15 @@ An example `encass.yml` file would look like:
       type: "message"
   ```
 The above example will create one encapsulated assertion:
-* An encapsulated assertion with its policy coming from the policy file located at: `example project/encass-policy.xml`
+* An encapsulated assertion called `encass-example` with its policy coming from the policy file located at: `example project/encass-policy.xml`
   * It will have arguments `hello` or type `string` and `hello-again` of type `message`
   * It will have results `goodbye` or type `string` and `goodbye-again` of type `message`
  
 The same JSON representation would look like:
 ```json
 {
-  "example project/encass-policy.xml": {
+  "encass-example": {
+    "policy": "example project/encass-policy.xml"
     "arguments": [
       {
         "name": "hello",
