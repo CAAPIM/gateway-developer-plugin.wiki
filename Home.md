@@ -100,6 +100,18 @@ GatewaySourceConfig {
 The above will make the solution directory `export/gateway/solution` and will put the built bundle file in `gateway` directory.
 
 # Gateway Export Plugin
+
+## Specifying Gateway Connection Properties
+In order to export from a gateway you need to specify Gateway connection properties. Below is a complete GatewayConnection configuration. At a minimum you currently need to provide the `url` and the `folderPath`. If the `userName` and `userPass` are not specified they are defaulted to `admin` and `password` respectively.
+```gradle
+GatewayConnection {
+    url = 'https://localhost:8443/restman'
+    folderPath = '/my-solution'
+    userName = 'admin'
+    userPass = 'password'
+}
+```
+
 ## Using the Gateway Developer Plugin
 The plugin adds the following tasks:
 
