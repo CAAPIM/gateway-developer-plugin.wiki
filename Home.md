@@ -76,6 +76,9 @@ The Gateway solution directory (`src/main/Gateway` by default) expects the follo
     * [stored-passwords.properties - Stored Passwords Configuration](./Entities:-Stored-Passwords)
     * [jdbc-connections.yml- JDBC Connections Configuration](./Entities:-JDBC-Connections)
     * [trusted-certs.yml - Trusted Certificates Configuration](./Entities:-Trusted-Certificates)
+    * [cassandra-connections.yml - Cassandra Connections Configuration](./Entities:-Cassandra-Connections)
+    * [scheduled-tasks.yml - Scheduled Tasks Configuration](./Entities:-Scheduled-Tasks)
+
   * `policy`
     * The policy folder contains the different policies that are available. It can contain may subdirectories to help organize the policy.
 
@@ -164,6 +167,7 @@ The following entities are available:
 * privateKeys
 * passwords
 * certificates
+* cassandraConnections
 
 ## Entities Not Exported
 There are some default entities that are not exported unless they are explicitly listed in the exportEntities:
