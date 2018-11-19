@@ -176,3 +176,10 @@ There are some default entities that are not exported unless they are explicitly
 | ------------- |-------------  |
 | Identity Provider | Internal Identity Provider |
 | Private Key      | *ssl* or *SSL*      |  
+
+## Operating Systems
+
+The plugins are designed to have the same behaviour and produce the same results in any operating system.
+However, configuration files that refer to path names (currently policies, services and encapsulated assertions) have to specify the path using unix-like path separator `/`. 
+
+Also it's a good practice enforcing line separator to CR (carriage return) to avoid Windows line separator being two characters (CR+LF). This is possible using a `.gitattributes` file in the repository root.
