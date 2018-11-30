@@ -19,7 +19,6 @@ repositories {
 // The Gateway Connection Config is needed by the gateway-export plugin in order to export from a gateway
 GatewayConnection {
     url = 'https://<gateway-host>:8443/restman'
-    folderPath = '/my-solution-folder'
 }
 ```
 
