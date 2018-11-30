@@ -80,6 +80,21 @@ The same JSON representation would look like:
          "PUT"
       ],
       "url": "/example-project"
+   },
+   "soap project/soap-service": {
+      "policy": "soap project/soap-policy.xml",
+      "httpMethods": [
+         "POST",
+         "GET"
+      ],
+      "url": "/soap-project",
+      "wsdl": {
+         "rootUtl": "/url/for/wsdl/file",
+         "soapVersion": "1.1",
+         "wssProcessingEnabled": true,
+         "wsdlXml": "soap project/soap.wsdl"
+         }
+      }
    }
 }
 ```
