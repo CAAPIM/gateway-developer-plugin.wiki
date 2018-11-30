@@ -46,7 +46,7 @@ The above example will expose total three services, two services using the same 
   * Using HTTP Methods `POST`, `GET` 
   * Its policy coming from the policy file located at: `soap project/soap-policy.xml`
   * soap version is 1.1
-  * Requests coming to this endpoint will be processed for WS Security (wssProcessingEnabled)
+  * Requests coming to this endpoint will be processed for WS Security (`wssProcessingEnabled`)
   * Wsdl file coming from xml located at `soap project/soap.wsdl`
 
 The above file has the following organization:
