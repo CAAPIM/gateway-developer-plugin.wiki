@@ -27,7 +27,7 @@ An example `services.yml` file would look like:
     - GET
     url: "/soap-project"
     wsdl:
-      rootUtl: "/url/for/wsdl/file"
+      rootUrl: "/url/for/wsdl/file"
       soapVersion: "1.1"
       wssProcessingEnabled: true
       wsdlXml: "soap project/soap.wsdl"
@@ -89,7 +89,7 @@ The same JSON representation would look like:
       ],
       "url": "/soap-project",
       "wsdl": {
-         "rootUtl": "/url/for/wsdl/file",
+         "rootUrl": "/url/for/wsdl/file",
          "soapVersion": "1.1",
          "wssProcessingEnabled": true,
          "wsdlXml": "soap project/soap.wsdl"
