@@ -30,7 +30,7 @@ An example `services.yml` file would look like:
       rootUrl: "/url/for/wsdl/file"
       soapVersion: "1.1"
       wssProcessingEnabled: true
-      wsdlXml: "soap project/soap.wsdl"
+      wsdlXml: "content from wsdl file"
   ```
 The above example will expose total three services, two services using the same underlying policy and third one a soap service:
 * A service called `internal-service` at `/example`
@@ -47,7 +47,7 @@ The above example will expose total three services, two services using the same 
   * Its policy coming from the policy file located at: `soap project/soap-policy.xml`
   * soap version is 1.1
   * Requests coming to this endpoint will be processed for WS Security (`wssProcessingEnabled`)
-  * Wsdl file coming from xml located at `soap project/soap.wsdl`
+  * `wsdlXml` has content from wsdl file attached to policy.
 
 The above file has the following organization:
 ```yaml
@@ -92,7 +92,7 @@ The same JSON representation would look like:
          "rootUrl": "/url/for/wsdl/file",
          "soapVersion": "1.1",
          "wssProcessingEnabled": true,
-         "wsdlXml": "soap project/soap.wsdl"
+         "wsdlXml": "content from wsdl file"
          }
       }
    }
