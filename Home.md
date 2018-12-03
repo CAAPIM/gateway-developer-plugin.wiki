@@ -108,7 +108,7 @@ The above will make the solution directory `export/gateway/solution` and will pu
 
 # Gateway Export Plugin
 
-## Specifying Gateway Connection Properties
+## Specifying Gateway Export and Gateway Connection Properties
 In order to export from a gateway you need to specify Gateway Export properties and Gateway connection properties. Below is a complete GatewayExportConfig and GatewayConnection configuration. At a minimum you currently need to provide the `folderPath` and the `url`. If the `userName` and `userPass` are not specified they are defaulted to `admin` and `password` respectively.
 ```gradle
 
