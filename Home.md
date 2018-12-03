@@ -16,7 +16,12 @@ repositories {
     mavenCentral()
 }
 
-// The Gateway Connection Config is needed by the gateway-export plugin in order to export from a gateway
+// The Gateway Export Config is needed by the gateway-export plugin in order to export from a gateway
+GatewayExportConfig {
+    folderPath = '/my-solution-folder'
+}
+
+// The Gateway Connection Config is required if setting mentioned in main [build.gradle](https://github.com/ca-api-gateway-examples/gateway-developer-example/blob/master/build.gradle) is not applicable to this folder.
 GatewayConnection {
     url = 'https://<gateway-host>:8443/restman'
 }
@@ -104,11 +109,15 @@ The above will make the solution directory `export/gateway/solution` and will pu
 # Gateway Export Plugin
 
 ## Specifying Gateway Connection Properties
-In order to export from a gateway you need to specify Gateway connection properties. Below is a complete GatewayConnection configuration. At a minimum you currently need to provide the `url` and the `folderPath`. If the `userName` and `userPass` are not specified they are defaulted to `admin` and `password` respectively.
+In order to export from a gateway you need to specify Gateway Export properties and Gateway connection properties. Below is a complete GatewayExportConfig and GatewayConnection configuration. At a minimum you currently need to provide the `folderPath` and the `url`. If the `userName` and `userPass` are not specified they are defaulted to `admin` and `password` respectively.
 ```gradle
+
+GatewayExportConfig {
+    folderPath = '/my-solution'
+}
+
 GatewayConnection {
     url = 'https://localhost:8443/restman'
-    folderPath = '/my-solution'
     userName = 'admin'
     userPass = 'password'
 }
