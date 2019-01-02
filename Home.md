@@ -19,11 +19,15 @@ repositories {
 // The Gateway Export Config is needed by the gateway-export plugin in order to export from a gateway
 GatewayExportConfig {
     folderPath = '/my-solution-folder'
+    // solutionDir is required only if the default (src/main/gateway) won't be used
+    solutionDir = new File(project.getProjectDir(), "gateway/solution/directory")
 }
 
 // The Gateway Connection Config is required if setting mentioned in main [build.gradle](https://github.com/ca-api-gateway-examples/gateway-developer-example/blob/master/build.gradle) is not applicable to this folder.
 GatewayConnection {
     url = 'https://<gateway-host>:8443/restman'
+    // solutionDir is required only if the default (src/main/gateway) won't be used
+    solutionDir = new File(project.getProjectDir(), "gateway/solution/directory")
 }
 ```
 
