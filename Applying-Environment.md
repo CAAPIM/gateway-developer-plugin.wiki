@@ -107,8 +107,39 @@ secrets:
   passwords:
     file: ./docker/passwords.properties
 ```
-
 # How it Works
 When a container Gateway is started an Environment bundle is created from specified environment properties and available files on disk. 
 Once the environment bundle is created the deployment bundles are scanned to make sure that all required environment is available in the environment bundle. 
 If it is the gateway will start and load the environment bundle along with all the deployment bundles.
+
+## Providing Environment using gradle configuration
+Another approach for the environment is to provide using gradle configuration specified into `build.gradle` file.
+This method is intended to be used for generating 'offline' environment bundles that can be distributed and deployed to other Gateway form factors. 
+
+## Examples
+See the following `build.gradle` section specifying `environmentConfig` into `GatewaySourceConfig`:
+```groovy
+GatewaySourceConfig {
+    environmentConfig = [
+            "PASSWORD.somePassword": "a_secure_password",
+            "IDENTITY_PROVIDER.Your IDP": file("./src/main/gateway/config/identity-providers.yml"),
+            "JDBC_CONNECTION.Your DB": file("./src/main/gateway/config/jdbc-connections.yml")
+            "CERTIFICATE_FILE.certificate.pem": "-----BEGIN CERTIFICATE-----\n" +
+                    "        YOUR CERTIFICATE CONTENT\n" +
+                    "        -----END CERTIFICATE-----",
+            "CERTIFICATE.certificate": "{\n" +
+                    "        \"verifyHostname\": false,\n" +
+                    "        \"trustedForSsl\": false,\n" +
+                    "        \"trustedAsSamlAttestingEntity\": false,\n" +
+                    "        \"trustAnchor\": false,\n" +
+                    "        \"revocationCheckingEnabled\": false,\n" +
+                    "        \"trustedForSigningClientCerts\": false,\n" +
+                    "        \"trustedForSigningServerCerts\": false,\n" +
+                    "        \"trustedAsSamlIssuer\": false\n" +
+                    "      }"
+    ]
+}
+```
+
+The configuration follow the same format that is defined for each type of entity, and it may be specified directly into the gradle file, or refer a yaml or json file that contains the configuration.
+When using files, the files doesn't have to contain only one entity, they can have multiple entity configurations and the required one will be loaded.
