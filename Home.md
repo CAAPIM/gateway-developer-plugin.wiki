@@ -61,10 +61,13 @@ For more information on environment see [Applying Environment](Applying-Environm
 The plugin adds the following tasks:
 
 ### build-bundle
-This builds a Gateway configuration bundle from the source located in `src/main/Gateway`. This bundle can be used as a dependency bundle for another gateway solution. The built bundle is available in: `build/gateway/bundle`
+This builds a Gateway configuration bundle from the source located in `src/main/Gateway`. This bundle can be used as a dependency bundle for another gateway solution. The built bundle is available in: `build/gateway/bundle`.
 
 ### package-gw7
 This builds a Gateway deployment package from the source located in `src/main/Gateway`. The deployment package will also contain any dependent bundles as well as instructions on how to apply environment configuration to the bundles. The built deployment package is available in: `build/gateway`
+
+### build-environment-bundle
+This builds a Gateway environment bundle from the configurations specified in the `build.gradle` file. It also triggers the `build-bundle` task so the resultant bundle is created with the proper environment required for the solution. This bundle can be used to import the whole configuration into other types of Gateway deployments (i.e. appliances). The built bundle is available in: `build/gateway/bundle`.
 
 ## Expected Source Directory Organization
 The Gateway solution directory (`src/main/Gateway` by default) expects the following organization:
@@ -102,9 +105,20 @@ You can customize the source solution directory location and the location to put
 GatewaySourceConfig {
     solutionDir = new File("export/gateway/solution")
     builtBundleDir = new File("gateway")
+    environmentConfig = [
+    ]
 }
 ```
 The above will make the solution directory `export/gateway/solution` and will put the built bundle file in `gateway` directory.
+
+You can also set the environment configuration in the `GatewaySourceConfig`. This is intended to be used for building offline environment bundles. Please see [Applying Environment](Applying-Environment) section for more details.
+```groovy
+GatewaySourceConfig {
+    environmentConfig = [ 
+       // list of environment variables and its values
+    ]
+}
+```
 
 # Gateway Export Plugin
 
