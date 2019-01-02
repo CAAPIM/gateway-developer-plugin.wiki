@@ -22,6 +22,7 @@ In General Environment can be providable in 2 ways.
 1. Via Environment Variables
 2. Via Files on Disk - This is not yet supported
 > Both approaches are needed in order to support different platforms and docker environments.
+3. Via build.gradle configuration parameters (to generate offline environment bundles only)
 
 ## Providing Environment via Environment Variables
 The [third factor in building twelve-factor apps](https://12factor.net/config) talks about all configuration coming from environment.
