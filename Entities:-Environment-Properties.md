@@ -182,6 +182,6 @@ In order to provide values for environment properties to Gateways you can set en
 ### Examples
 To set a global (cluster) property named `my-api-url` to `http://example.com` set an environment parameter `ENV.PROPERTY.gateway.my-api-url=http://example.com` 
 
-To set a service property named `fast-mode` to `true` set an environment parameter `ENV.SERVICE_PROPERTY.fast-mode=true` 
+To set a service property named `fast-mode` to `true` for service `service-name` set an environment parameter `ENV.SERVICE_PROPERTY.service-name.fast-mode=true` 
 
-To set a context variable named `rate-limit` to `1000` set an environment parameter `ENV.CONTEXT_PROPERTY.rate-limit=1000` 
+To set a context variable named `rate-limit` to `1000` for policy `policy-name` set an environment parameter `ENV.CONTEXT_PROPERTY.policy-name.rate-limit=1000` 
