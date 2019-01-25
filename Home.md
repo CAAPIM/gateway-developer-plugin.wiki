@@ -6,6 +6,7 @@ In order to use this plugin add the following you your gradle file:
 
 ```groovy
 plugins {
+    // the plus sign makes gradle pull always the latest version of the plugins
     id "com.ca.apim.gateway.gateway-developer-plugin" version "0.6.+"
     id "com.ca.apim.gateway.gateway-export-plugin" version "0.6.+"
 }
@@ -69,6 +70,9 @@ This builds a Gateway deployment package from the source located in `src/main/Ga
 ### build-environment-bundle
 This builds a Gateway environment bundle from the configurations specified in the `build.gradle` file. It also triggers the `build-bundle` task so the resultant bundle is created with the proper environment required for the solution. This bundle can be used to import the whole configuration into other types of Gateway deployments (i.e. appliances). The built bundle is available in: `build/gateway/bundle`.
 
+### build-full-bundle
+This builds a Gateway full bundle, which is the resulting bundle joining all dependency bundles, all solution bundles and the environment bundle generated from the configurations specified in the `build.gradle` file. It also triggers the `build-bundle` task so the resultant bundle is created with the proper environment required for the solution. This bundle can be used to import the whole configuration into other types of Gateway deployments (i.e. appliances). The built bundle is available in: `build/gateway/bundle`.
+
 ## Expected Source Directory Organization
 The Gateway solution directory (`src/main/Gateway` by default) expects the following organization:
 
@@ -85,6 +89,7 @@ The Gateway solution directory (`src/main/Gateway` by default) expects the follo
     * [trusted-certs.yml - Trusted Certificates Configuration](./Entities:-Trusted-Certificates)
     * [cassandra-connections.yml - Cassandra Connections Configuration](./Entities:-Cassandra-Connections)
     * [scheduled-tasks.yml - Scheduled Tasks Configuration](./Entities:-Scheduled-Tasks)
+    * [jms-destinations.yml - Jms Destinations Configuration](./Entities:-Jms-Destinations)
 
   * `policy`
     * The policy folder contains the different policies that are available. It can contain may subdirectories to help organize the policy.
@@ -107,11 +112,15 @@ GatewaySourceConfig {
     builtBundleDir = new File("gateway")
     environmentConfig = [
     ]
+    builtEnvironmentBundleDir = new File("gateway_environment")
 }
 ```
 The above will make the solution directory `export/gateway/solution` and will put the built bundle file in `gateway` directory.
 
 You can also set the environment configuration in the `GatewaySourceConfig`. This is intended to be used for building offline environment bundles. Please see [Applying Environment](Applying-Environment) section for more details.
+
+And if the build-environment-bundle or build-full-bundle tasks were triggered, the resulting bundle will be placed on `gateway_environment` directory.
+
 ```groovy
 GatewaySourceConfig {
     environmentConfig = [ 
@@ -190,6 +199,8 @@ The following entities are available:
 * passwords
 * certificates
 * cassandraConnections
+* scheduledTasks
+* jmsDestinations
 
 ## Entities Not Exported
 There are some default entities that are not exported unless they are explicitly listed in the exportEntities:
