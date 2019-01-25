@@ -33,9 +33,9 @@ Our convention is that environment properties for the CA API Gateway are prefixe
 
 For example in order to set a global property pass an environment variable like so: `docker run -e ENV.PROPERTY.my-global-property='foo' caapim/gateway`
 
-For more complex properties like Identity Providers. The property value can either be the traditional entity xml or the newer yml or json representation. The property key is prefixed with the entity type and suffixed with the value type: `ENV.IDENTITY_PROVIDER.myLDAP.json`. For example:
+For more complex properties like Identity Providers. The property value can either be the traditional entity xml or the newer yml or json representation. The property key is prefixed with the entity type: `ENV.IDENTITY_PROVIDER.myLDAP`. For example:
 ```
-ENV.IDENTITY_PROVIDER.myLDAP.json='{
+ENV.IDENTITY_PROVIDER.myLDAP='{
                                  "type": "BIND_ONLY_LDAP",
                                  "properties": {
                                    "key1": "value1",
@@ -54,7 +54,7 @@ ENV.IDENTITY_PROVIDER.myLDAP.json='{
 ```
 
 There are also properties that are binary. Like in the case of private keys. These values will be passed as base64'd values. For example,
-`ENV.PRIVATE_KEY.my-key='amFzaGRramFzZGphc2xrZGprbHNkamFzamRqZHM='`
+`ENV.PRIVATE_KEY.my-key='amFzaGRramFzZGphc2xrZGprbHNkamFzamRqZHM='` (not yet supported)
 
 ## Providing Environment via Files on Disk
 Another way to provide environment is by providing it as files on disk. These will be in:
@@ -87,7 +87,7 @@ services:
       ENV.CONTEXT_PROPERTY.message-variable: "docker A message Variable"
       ENV.PROPERTY.my-global-property: "docker global1"
       ENV.SERVICE_PROPERTY.db.type: "docker mongo"
-      ENV.IDENTITY_PROVIDER.myLDAP.json: '{
+      ENV.IDENTITY_PROVIDER.myLDAP: '{
                                  "type": "BIND_ONLY_LDAP",
                                  "properties": {
                                    "key1": "value1",
