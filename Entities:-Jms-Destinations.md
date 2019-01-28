@@ -98,8 +98,7 @@ inboundDetail | | Required for inbound JMS destination. |
 outboundDetail | | Required for outbound JMS destination. |
 additionalProperties | | Optional. |
 
-inboundDetail:
-
+## inboundDetail
 | Property | Value | Description |
 --- | --- | ---|
 replyType | AUTOMATIC, NO_REPLY | Required. |
@@ -110,17 +109,15 @@ failureQueueName | String | Optional. Applicable only when `acknowledgeType` is 
 numOfConsumerConnections | Integer | Optional. |
 maxMessageSizeBytes | Integer. 0 for unlimited. | Optional. |
 
-serviceResolutionSettings:
-
+### serviceResolutionSettings
 | Property | Value | Description |
 --- | --- | ---|
-serviceRef | | Optional. |
+serviceRef | Reference to a service. (see [Services documentation](./Entities:-Services)) | Optional. |
 soapActionMessagePropertyName | String | Optional. |
 contentTypeSource | NONE, FREE_FORM, JMS_PROPERTY | Optional. | 
 contentType | String | Optional. |
 
-outboundDetail:
-
+## outboundDetail
 | Property | Value | Description |
 --- | --- | ---|
 replyType | AUTOMATIC, NO_REPLY, SPECIFIED_QUEUE | Required. |
@@ -131,6 +128,20 @@ poolingType | SESSION, CONNECTION | Required. |
 sessionPoolingSettings | | Optional. |
 connectionPoolingSettings | | Optional. |
 template | Boolean. true or false | Required. |
+
+### sessionPoolingSettings
+| Property | Value | Description |
+--- | --- | ---|
+size | Integer | Optional. |
+maxIdle | Integer | Optional. |
+maxWaitMs | Integer | Optional. |
+
+### connectionPoolingSettings
+| Property | Value | Description |
+--- | --- | ---|
+size | Integer | Optional. |
+minIdle | Integer | Optional. |
+maxWaitMs | Integer | Optional. |
 
 # Environment
 JMS Destination configuration is environment configuration. It is not added to a deployment bundle and must be specified as environment.
