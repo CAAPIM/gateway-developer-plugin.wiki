@@ -27,16 +27,16 @@ jms-destination-demo:
     com.tibco.tibjms.naming.ssl_enable_verify_host: "com.l7tech.server.jms.prop.boolean.true"
     com.tibco.tibjms.ssl.trusted_certs: "com.l7tech.server.jms.prop.trustedcert.listx509"
     com.tibco.tibjms.ssl.enable_verify_hostname: "com.l7tech.server.jms.prop.boolean.true"
+    com.l7tech.server.jms.prop.queue.ssgKeyAlias: "key2"
     com.tibco.tibjms.naming.ssl_enable_verify_hostname: "com.l7tech.server.jms.prop.boolean.true"
+    com.l7tech.server.jms.prop.jndi.ssgKeyAlias: "key1"
     com.tibco.tibjms.naming.security_protocol: "ssl"
     com.tibco.tibjms.naming.ssl_trusted_certs: "com.l7tech.server.jms.prop.trustedcert.listx509"
     com.tibco.tibjms.naming.ssl_auth_only: "com.l7tech.server.jms.prop.boolean.true"
     com.l7tech.server.jms.prop.customizer.class: "com.l7tech.server.transport.jms.prov.TibcoConnectionFactoryCustomizer"
 ```
 
-The above example will create one JMS Destination:
-* TODO 
-
+The above example will create one outbound TIBCO EMS JMS Destination.
           
 The same JSON representation would look like:
 ```json
@@ -67,7 +67,9 @@ The same JSON representation would look like:
       "com.tibco.tibjms.naming.ssl_enable_verify_host" : "com.l7tech.server.jms.prop.boolean.true",
       "com.tibco.tibjms.ssl.trusted_certs" : "com.l7tech.server.jms.prop.trustedcert.listx509",
       "com.tibco.tibjms.ssl.enable_verify_hostname" : "com.l7tech.server.jms.prop.boolean.true",
+      "com.l7tech.server.jms.prop.queue.ssgKeyAlias" : "key2",
       "com.tibco.tibjms.naming.ssl_enable_verify_hostname" : "com.l7tech.server.jms.prop.boolean.true",
+      "com.l7tech.server.jms.prop.jndi.ssgKeyAlias" : "key1",
       "com.tibco.tibjms.naming.security_protocol" : "ssl",
       "com.tibco.tibjms.naming.ssl_trusted_certs" : "com.l7tech.server.jms.prop.trustedcert.listx509",
       "com.tibco.tibjms.naming.ssl_auth_only" : "com.l7tech.server.jms.prop.boolean.true",
@@ -78,12 +80,38 @@ The same JSON representation would look like:
 ```
 
 | Property | Value | Description |
---- | --- | ---| 
-providerType | "WebSphere MQ over LDAP", "TIBCO EMS" | Omit this property for Generic type. |
-destinationType | "QUEUE", "TOPIC" | |
-InboundDetail | | |
-OutboundDetail | | |
-additionalProperties | | |
+--- | --- | ---|
+providerType | "WebSphere MQ over LDAP", "TIBCO EMS" | Optional. Omit this property for Generic JMS type. |
+initialContextFactoryClassName | | Required. |
+jndiUrl | | Required. |
+jndiUsername | | Optional. |
+jndiPasswordRef | | Optional. Reference to a stored password. (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) |
+jndiPassword | | Optional. |
+jndiProperties | | Optional. |
+destinationType | "QUEUE", "TOPIC" | Required. |
+connectionFactoryName | | Required. |
+destinationName | | Required. |
+destinationUsername | | Optional. |
+destinationPasswordRef | | Optional. Reference to a stored password. (see [Stored Passwords documentation](./Entities:-Stored-Passwords))|
+destinationPassword | | Optional. |
+InboundDetail | | Required for inbound JMS destination. |
+OutboundDetail | | Required for outbound JMS destination. |
+additionalProperties | | Optional. |
+
+InboundDetail:
+| Property | Value | Description |
+--- | --- | ---|
+
+OutboundDetail:
+| Property | Value | Description |
+--- | --- | ---|
+replyType | AUTOMATIC, NO_REPLY, SPECIFIED_QUEUE | Required. |
+replyToQueueName | | Required if `replyType` is `SPECIFIED_QUEUE`. |
+messageFormat | AUTOMATIC, BYTES, TEXT | Required. |
+poolingType | SESSION, CONNECTION | Required. |
+sessionPoolingSettings | | Optional. |
+connectionPoolingSettings | | Optional. |
+template | true or false | Required. |
 
 # Environment
 JMS Destination configuration is environment configuration. It is not added to a deployment bundle and must be specified as environment.
@@ -117,7 +145,9 @@ ENV.JMS_DESTINATION.jms-destination-demo: '{
                                                "com.tibco.tibjms.naming.ssl_enable_verify_host" : "com.l7tech.server.jms.prop.boolean.true",
                                                "com.tibco.tibjms.ssl.trusted_certs" : "com.l7tech.server.jms.prop.trustedcert.listx509",
                                                "com.tibco.tibjms.ssl.enable_verify_hostname" : "com.l7tech.server.jms.prop.boolean.true",
+                                               "com.l7tech.server.jms.prop.queue.ssgKeyAlias" : "key2",
                                                "com.tibco.tibjms.naming.ssl_enable_verify_hostname" : "com.l7tech.server.jms.prop.boolean.true",
+                                               "com.l7tech.server.jms.prop.jndi.ssgKeyAlias" : "key1",
                                                "com.tibco.tibjms.naming.security_protocol" : "ssl",
                                                "com.tibco.tibjms.naming.ssl_trusted_certs" : "com.l7tech.server.jms.prop.trustedcert.listx509",
                                                "com.tibco.tibjms.naming.ssl_auth_only" : "com.l7tech.server.jms.prop.boolean.true",
