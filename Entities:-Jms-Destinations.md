@@ -111,12 +111,13 @@ numOfConsumerConnections | Integer | Optional. |
 maxMessageSizeBytes | Integer. 0 for unlimited. | Optional. |
 
 serviceResolutionSettings:
+
 | Property | Value | Description |
 --- | --- | ---|
 serviceRef | | Optional. |
 soapActionMessagePropertyName | String | Optional. |
 contentTypeSource | NONE, FREE_FORM, JMS_PROPERTY | Optional. | 
-contentType | | Optional. |
+contentType | String | Optional. |
 
 outboundDetail:
 
