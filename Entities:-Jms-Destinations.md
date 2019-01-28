@@ -94,11 +94,11 @@ destinationName | String | Required. |
 destinationUsername | String | Optional. |
 destinationPasswordRef | Reference to a stored password. (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) | Optional. |
 destinationPassword | Plaintext password. | Optional. |
-InboundDetail | | Required for inbound JMS destination. |
-OutboundDetail | | Required for outbound JMS destination. |
+inboundDetail | | Required for inbound JMS destination. |
+outboundDetail | | Required for outbound JMS destination. |
 additionalProperties | | Optional. |
 
-InboundDetail:
+inboundDetail:
 
 | Property | Value | Description |
 --- | --- | ---|
@@ -110,7 +110,15 @@ failureQueueName | String | Optional. Applicable only when `acknowledgeType` is 
 numOfConsumerConnections | Integer | Optional. |
 maxMessageSizeBytes | Integer. 0 for unlimited. | Optional. |
 
-OutboundDetail:
+serviceResolutionSettings:
+| Property | Value | Description |
+--- | --- | ---|
+serviceRef | | Optional. |
+soapActionMessagePropertyName | String | Optional. |
+contentTypeSource | NONE, FREE_FORM, JMS_PROPERTY | Optional. | 
+contentType | | Optional. |
+
+outboundDetail:
 
 | Property | Value | Description |
 --- | --- | ---|
