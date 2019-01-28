@@ -99,10 +99,12 @@ OutboundDetail | | Required for outbound JMS destination. |
 additionalProperties | | Optional. |
 
 InboundDetail:
+
 | Property | Value | Description |
 --- | --- | ---|
 
 OutboundDetail:
+
 | Property | Value | Description |
 --- | --- | ---|
 replyType | AUTOMATIC, NO_REPLY, SPECIFIED_QUEUE | Required. |
