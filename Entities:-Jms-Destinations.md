@@ -81,19 +81,19 @@ The same JSON representation would look like:
 
 | Property | Value | Description |
 --- | --- | ---|
-providerType | "WebSphere MQ over LDAP", "TIBCO EMS" | Optional. Omit this property for Generic JMS type. |
-initialContextFactoryClassName | | Required. |
-jndiUrl | | Required. |
-jndiUsername | | Optional. |
-jndiPasswordRef | | Optional. Reference to a stored password. (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) |
-jndiPassword | | Optional. |
+providerType | "WebSphere MQ over LDAP", "TIBCO EMS" | Optional. Required for none "Generic JMS" type. |
+initialContextFactoryClassName | String | Required. |
+jndiUrl | String | Required. |
+jndiUsername | String | Optional. |
+jndiPasswordRef | Reference to a stored password. (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) | Optional. |
+jndiPassword | Plaintext password. | Optional. |
 jndiProperties | | Optional. |
 destinationType | "QUEUE", "TOPIC" | Required. |
-connectionFactoryName | | Required. |
-destinationName | | Required. |
-destinationUsername | | Optional. |
-destinationPasswordRef | | Optional. Reference to a stored password. (see [Stored Passwords documentation](./Entities:-Stored-Passwords))|
-destinationPassword | | Optional. |
+connectionFactoryName | String | Required. |
+destinationName | String | Required. |
+destinationUsername | String | Optional. |
+destinationPasswordRef | Reference to a stored password. (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) | Optional. |
+destinationPassword | Plaintext password. | Optional. |
 InboundDetail | | Required for inbound JMS destination. |
 OutboundDetail | | Required for outbound JMS destination. |
 additionalProperties | | Optional. |
@@ -102,18 +102,26 @@ InboundDetail:
 
 | Property | Value | Description |
 --- | --- | ---|
+replyType | AUTOMATIC, NO_REPLY | Required. |
+replyToQueueName | String | Required if `replyType` is `SPECIFIED_QUEUE`. |
+acknowledgeType | ON_TAKE, ON_COMPLETION, SPECIFIED_QUEUE | Required. |
+serviceResolutionSettings | | Optional. |
+failureQueueName | String | Optional. Applicable only when `acknowledgeType` is set to `ON_COMPLETION`. |
+numOfConsumerConnections | Integer | Optional. |
+maxMessageSizeBytes | Integer. 0 for unlimited. | Optional. |
 
 OutboundDetail:
 
 | Property | Value | Description |
 --- | --- | ---|
 replyType | AUTOMATIC, NO_REPLY, SPECIFIED_QUEUE | Required. |
-replyToQueueName | | Required if `replyType` is `SPECIFIED_QUEUE`. |
+replyToQueueName | String | Required if `replyType` is `SPECIFIED_QUEUE`. |
+useRequestCorrelationId | Boolean. true or false | |
 messageFormat | AUTOMATIC, BYTES, TEXT | Required. |
 poolingType | SESSION, CONNECTION | Required. |
 sessionPoolingSettings | | Optional. |
 connectionPoolingSettings | | Optional. |
-template | true or false | Required. |
+template | Boolean. true or false | Required. |
 
 # Environment
 JMS Destination configuration is environment configuration. It is not added to a deployment bundle and must be specified as environment.
