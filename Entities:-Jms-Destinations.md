@@ -96,7 +96,7 @@ destinationPasswordRef | Reference to a stored password (see [Stored Passwords d
 destinationPassword | Plaintext password | Optional |
 inboundDetail | See [inbounddetail](#inbounddetail) | Required for inbound JMS destination |
 outboundDetail | See [outboundDetail](#outboundDetail) | Required for outbound JMS destination |
-additionalProperties | See [WebSphere MQ over LDAP](#WebSphere_MQ_over_LDAP) and [TIBCO EMS](#TIBCO_EMS) | Optional |
+additionalProperties | See [WebSphere MQ over LDAP](##websphere-mq-over-ldap) and [TIBCO EMS](#tibco-ems) | Optional |
 
 ## inboundDetail
 | Property | Values | Description |
