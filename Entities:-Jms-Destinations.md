@@ -82,33 +82,33 @@ The same JSON representation would look like:
 | Property | Values | Description |
 --- | --- | ---|
 providerType | "WebSphere MQ over LDAP", "TIBCO EMS", WebLogic JMS | Optional. Required when not using "Generic JMS" type. |
-initialContextFactoryClassName | String | Required. |
-jndiUrl | String | Required. |
-jndiUsername | String | Optional. |
-jndiPasswordRef | Reference to a stored password. (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) | Optional. |
-jndiPassword | Plaintext password. | Optional. |
-jndiProperties | | Optional. |
-destinationType | "QUEUE", "TOPIC" | Required. |
-connectionFactoryName | String | Required. |
-destinationName | String | Required. |
-destinationUsername | String | Optional. |
-destinationPasswordRef | Reference to a stored password. (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) | Optional. |
-destinationPassword | Plaintext password. | Optional. |
-inboundDetail | | Required for inbound JMS destination. |
-outboundDetail | | Required for outbound JMS destination. |
-additionalProperties | | Optional. |
+initialContextFactoryClassName | String | Required |
+jndiUrl | String | Required |
+jndiUsername | String | Optional |
+jndiPasswordRef | Reference to a stored password. (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) | Optional |
+jndiPassword | Plaintext password. | Optional |
+jndiProperties | | Optional |
+destinationType | "QUEUE", "TOPIC" | Required |
+connectionFactoryName | String | Required |
+destinationName | String | Required |
+destinationUsername | String | Optional |
+destinationPasswordRef | Reference to a stored password (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) | Optional |
+destinationPassword | Plaintext password | Optional |
+inboundDetail | | Required for inbound JMS destination |
+outboundDetail | | Required for outbound JMS destination |
+additionalProperties | | Optional |
 
 ## inboundDetail
 | Property | Values | Description |
 --- | --- | ---|
-acknowledgeType | ON_TAKE, ON_COMPLETION | Required. |
-replyType | AUTOMATIC, NO_REPLY, SPECIFIED_QUEUE | Required. |
-replyToQueueName | String | Required if `replyType` is `SPECIFIED_QUEUE`. |
+acknowledgeType | ON_TAKE, ON_COMPLETION | Required |
+replyType | AUTOMATIC, NO_REPLY, SPECIFIED_QUEUE | Required |
+replyToQueueName | String | Required if `replyType` is `SPECIFIED_QUEUE` |
 useRequestCorrelationId | Boolean. true or false | |
-serviceResolutionSettings | | Optional. |
+serviceResolutionSettings | | Optional |
 failureQueueName | String | Optional. Applicable only when `acknowledgeType` is set to `ON_COMPLETION`. |
-numOfConsumerConnections | Integer | Optional. |
-maxMessageSizeBytes | Integer. 0 for unlimited. | Optional. |
+numOfConsumerConnections | Integer | Optional |
+maxMessageSizeBytes | Integer. 0 for unlimited. | Optional |
 
 ### serviceResolutionSettings
 | Property | Values | Description |
@@ -145,31 +145,31 @@ minIdle | Integer | Optional |
 maxWaitMs | Integer | Optional |
 
 ## WebSphere MQ over LDAP
-The following properties can be added to `additionalProperties` to configure WebSphere MQ over LDAP JMS provider.
+The following properties can be added to `additionalProperties` to configure `WebSphere MQ over LDAP` JMS provider.
 
 | Property | Value | Description |
 --- | --- | ---|
-com.l7tech.server.jms.prop.customizer.class | "com.l7tech.server.transport.jms.prov.MQSeriesCustomizer" | Destination - Use SSL. |
+com.l7tech.server.jms.prop.customizer.class | com.l7tech.server.transport.jms.prov.MQSeriesCustomizer | Destination - Use SSL. |
 com.l7tech.server.jms.prop.queue.useClientAuth | "true" or "false" | Destination - Use Client Authentication. |
 com.l7tech.server.jms.prop.queue.ssgKeyAlias | Reference to a private key (see [Private Keys documentation](./Entities:-Private-Keys)) | If using Default SSL key, do not include this property. |
 
 ## TIBCO EMS
-The following properties can be added to `additionalProperties` to configure TIBCO EMS JMS provider.
+The following properties can be added to `additionalProperties` to configure `TIBCO EMS` JMS provider.
 
 | Property | Value | Description |
 --- | --- | ---|
-com.tibco.tibjms.naming.security_protocol | "ssl" | JNDI - Use SSL |
-com.tibco.tibjms.naming.ssl_auth_only| "com.l7tech.server.jms.prop.boolean.true" | JNDI - Use SSL for authentication only |
-com.tibco.tibjms.naming.ssl_enable_verify_host | "com.l7tech.server.jms.prop.boolean.true" | JNDI - Verify server certificate (using trusted certificate store)
-com.tibco.tibjms.naming.ssl_trusted_certs | "com.l7tech.server.jms.prop.trustedcert.listx509" | JNDI - Verify server certificate (using trusted certificate store)
-com.tibco.tibjms.naming.ssl_enable_verify_hostname | "com.l7tech.server.jms.prop.boolean.true" | JNDI - Verify that common name in server certificate matches connected hostname
+com.tibco.tibjms.naming.security_protocol | ssl | JNDI - Use SSL |
+com.tibco.tibjms.naming.ssl_auth_only| com.l7tech.server.jms.prop.boolean.true | JNDI - Use SSL for authentication only |
+com.tibco.tibjms.naming.ssl_enable_verify_host | com.l7tech.server.jms.prop.boolean.true | JNDI - Verify server certificate (using trusted certificate store) |
+com.tibco.tibjms.naming.ssl_trusted_certs | com.l7tech.server.jms.prop.trustedcert.listx509 | JNDI - Verify server certificate (using trusted certificate store) |
+com.tibco.tibjms.naming.ssl_enable_verify_hostname | com.l7tech.server.jms.prop.boolean.true | JNDI - Verify that common name in server certificate matches connected hostname |
 com.l7tech.server.jms.prop.jndi.ssgKeyAlias | Reference to a private key (see [Private Keys documentation](./Entities:-Private-Keys)) | JNDI - Supply digital certificate for client authentication |
-| com.l7tech.server.jms.prop.customizer.class | "com.l7tech.server.transport.jms.prov.TibcoConnectionFactoryCustomizer" | Destination - Use SSL
-| com.tibco.tibjms.ssl.auth_only | "com.l7tech.server.jms.prop.boolean.true" | Destination - Use SSL for authentication only
-| com.tibco.tibjms.ssl.enable_verify_host | "com.l7tech.server.jms.prop.boolean.true" | Destination - Verify server certificate (using trusted certificate store) |
-| com.tibco.tibjms.ssl.trusted_certs | "com.l7tech.server.jms.prop.trustedcert.listx509"  | Destination - Verify server certificate (using trusted certificate store) |
-| com.tibco.tibjms.ssl.enable_verify_hostname | "com.l7tech.server.jms.prop.boolean.true" | Destination - Verify that common name in server certificate matches connected hostname |
-| com.l7tech.server.jms.prop.queue.ssgKeyAlias | Reference to a private key (see [Private Keys documentation](./Entities:-Private-Keys)) | Destination - Supply digital certificate for client authentication
+| com.l7tech.server.jms.prop.customizer.class | com.l7tech.server.transport.jms.prov.TibcoConnectionFactoryCustomizer | Destination - Use SSL |
+| com.tibco.tibjms.ssl.auth_only | com.l7tech.server.jms.prop.boolean.true | Destination - Use SSL for authentication only |
+| com.tibco.tibjms.ssl.enable_verify_host | com.l7tech.server.jms.prop.boolean.true | Destination - Verify server certificate (using trusted certificate store) |
+| com.tibco.tibjms.ssl.trusted_certs | com.l7tech.server.jms.prop.trustedcert.listx509  | Destination - Verify server certificate (using trusted certificate store) |
+| com.tibco.tibjms.ssl.enable_verify_hostname | com.l7tech.server.jms.prop.boolean.true | Destination - Verify that common name in server certificate matches connected hostname |
+| com.l7tech.server.jms.prop.queue.ssgKeyAlias | Reference to a private key (see [Private Keys documentation](./Entities:-Private-Keys)) | Destination - Supply digital certificate for client authentication |
 
 # Environment
 JMS Destination configuration is environment configuration. It is not added to a deployment bundle and must be specified as environment.
