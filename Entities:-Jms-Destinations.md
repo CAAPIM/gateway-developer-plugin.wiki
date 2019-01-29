@@ -94,7 +94,7 @@ destinationName | String | Required |
 destinationUsername | String | Optional |
 destinationPasswordRef | Reference to a stored password (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) | Optional |
 destinationPassword | Plaintext password | Optional |
-inboundDetail | | Required for inbound JMS destination |
+inboundDetail | See [inbounddetail](#inbounddetail) | Required for inbound JMS destination |
 outboundDetail | | Required for outbound JMS destination |
 additionalProperties | | Optional |
 
