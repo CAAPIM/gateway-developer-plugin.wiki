@@ -79,9 +79,9 @@ The same JSON representation would look like:
 }
 ```
 
-| Property | Value | Description |
+| Property | Values | Description |
 --- | --- | ---|
-providerType | "WebSphere MQ over LDAP", "TIBCO EMS" | Optional. Required for none "Generic JMS" type. |
+providerType | "WebSphere MQ over LDAP", "TIBCO EMS", WebLogic JMS | Optional. Required when not using "Generic JMS" type. |
 initialContextFactoryClassName | String | Required. |
 jndiUrl | String | Required. |
 jndiUsername | String | Optional. |
@@ -99,49 +99,68 @@ outboundDetail | | Required for outbound JMS destination. |
 additionalProperties | | Optional. |
 
 ## inboundDetail
-| Property | Value | Description |
+| Property | Values | Description |
 --- | --- | ---|
-replyType | AUTOMATIC, NO_REPLY | Required. |
+acknowledgeType | ON_TAKE, ON_COMPLETION | Required. |
+replyType | AUTOMATIC, NO_REPLY, SPECIFIED_QUEUE | Required. |
 replyToQueueName | String | Required if `replyType` is `SPECIFIED_QUEUE`. |
-acknowledgeType | ON_TAKE, ON_COMPLETION, SPECIFIED_QUEUE | Required. |
+useRequestCorrelationId | Boolean. true or false | |
 serviceResolutionSettings | | Optional. |
 failureQueueName | String | Optional. Applicable only when `acknowledgeType` is set to `ON_COMPLETION`. |
 numOfConsumerConnections | Integer | Optional. |
 maxMessageSizeBytes | Integer. 0 for unlimited. | Optional. |
 
 ### serviceResolutionSettings
-| Property | Value | Description |
+| Property | Values | Description |
 --- | --- | ---|
-serviceRef | Reference to a service. (see [Services documentation](./Entities:-Services)) | Optional. |
-soapActionMessagePropertyName | String | Optional. |
-contentTypeSource | NONE, FREE_FORM, JMS_PROPERTY | Optional. | 
-contentType | String | Optional. |
+serviceRef | Reference to a service (see [Services documentation](./Entities:-Services)) | Optional |
+soapActionMessagePropertyName | String | Optional |
+contentTypeSource | NONE, FREE_FORM, JMS_PROPERTY | Optional | 
+contentType | String | Optional |
 
 ## outboundDetail
-| Property | Value | Description |
+| Property | Values | Description |
 --- | --- | ---|
-replyType | AUTOMATIC, NO_REPLY, SPECIFIED_QUEUE | Required. |
-replyToQueueName | String | Required if `replyType` is `SPECIFIED_QUEUE`. |
+replyType | AUTOMATIC, NO_REPLY, SPECIFIED_QUEUE | Required |
+replyToQueueName | String | Required if `replyType` is `SPECIFIED_QUEUE` |
 useRequestCorrelationId | Boolean. true or false | |
-messageFormat | AUTOMATIC, BYTES, TEXT | Required. |
-poolingType | SESSION, CONNECTION | Required. |
-sessionPoolingSettings | | Optional. |
-connectionPoolingSettings | | Optional. |
-template | Boolean. true or false | Required. |
+messageFormat | AUTOMATIC, BYTES, TEXT | Required |
+poolingType | SESSION, CONNECTION | Required |
+sessionPoolingSettings | | Optional. Set this property to override system defaults. |
+connectionPoolingSettings | | Optional. Set this property to override system defaults. |
+template | Boolean. true or false | Required |
 
 ### sessionPoolingSettings
 | Property | Value | Description |
 --- | --- | ---|
-size | Integer | Optional. |
-maxIdle | Integer | Optional. |
-maxWaitMs | Integer | Optional. |
+size | Integer | Optional |
+maxIdle | Integer | Optional |
+maxWaitMs | Integer | Optional |
 
 ### connectionPoolingSettings
 | Property | Value | Description |
 --- | --- | ---|
-size | Integer | Optional. |
-minIdle | Integer | Optional. |
-maxWaitMs | Integer | Optional. |
+size | Integer | Optional |
+minIdle | Integer | Optional |
+maxWaitMs | Integer | Optional |
+
+## WebSphere MQ over LDAP
+Set the following properties in `additionalProperties`
+
+| Property | Value | Description |
+--- | --- | ---|
+com.l7tech.server.jms.prop.customizer.class | com.l7tech.server.transport.jms.prov.MQSeriesCustomizer | Destination - Use SSL. |
+com.l7tech.server.jms.prop.queue.useClientAuth | "true" or "false" | Destination - Use Client Authentication. |
+com.l7tech.server.jms.prop.queue.ssgKeyAlias | Private Key alias. | If using Default SSL key, do not include this property. |
+
+## TIBCO EMS
+Set the following properties in `additionalProperties`
+
+| Property | Value | Description |
+--- | --- | ---|
+com.tibco.tibjms.naming.security_protocol | "ssl" | JNDI - Use SSL |
+com.tibco.tibjms.naming.ssl_auth_only| "com.l7tech.server.jms.prop.boolean.true" or "com.l7tech.server.jms.prop.boolean.false" | JNDI Tab - Use SSL for authentication only |
+TODO
 
 # Environment
 JMS Destination configuration is environment configuration. It is not added to a deployment bundle and must be specified as environment.
