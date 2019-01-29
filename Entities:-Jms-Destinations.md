@@ -115,8 +115,8 @@ maxMessageSizeBytes | Integer. 0 for unlimited. | Optional |
 --- | --- | ---|
 serviceRef | Reference to a service (see [Services documentation](./Entities:-Services)) | Optional |
 soapActionMessagePropertyName | String | Optional |
-contentTypeSource | NONE, FREE_FORM, JMS_PROPERTY | Optional | 
-contentType | String | Optional |
+contentTypeSource | String. Set to "FREE_FORM" specify content type. Set to "JMS_PROPERTY" to get content type from JMS property. | Optional | 
+contentType | String | Required if `contentTypeSource` is set. Content type (ie. text/xml; charset=utf-8) or JMS property. |
 
 ## outboundDetail
 | Property | Values | Description |
