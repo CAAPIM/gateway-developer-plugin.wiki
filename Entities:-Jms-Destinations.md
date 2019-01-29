@@ -104,7 +104,7 @@ additionalProperties | See [WebSphere MQ over LDAP](#websphere-mq-over-ldap) and
 acknowledgeType | ON_TAKE, ON_COMPLETION | Required |
 replyType | AUTOMATIC, NO_REPLY, SPECIFIED_QUEUE | Required |
 replyToQueueName | String | Required if `replyType` is `SPECIFIED_QUEUE` |
-useRequestCorrelationId | Boolean. true or false | |
+useRequestCorrelationId | Boolean. Set to true to set Response CorrelationID from Request's MessageID. Set to false to copy CorrelationID from Request to Response. | Required if `replyType` is `AUTOMATIC` or `SPECIFIED_QUEUE`. |
 serviceResolutionSettings | See [serviceResolutionSettings](#serviceResolutionSettings) | Optional |
 failureQueueName | String | Optional. Applicable only when `acknowledgeType` is set to `ON_COMPLETION`. |
 numOfConsumerConnections | Integer | Optional |
@@ -123,7 +123,7 @@ contentType | String | Optional |
 --- | --- | ---|
 replyType | AUTOMATIC, NO_REPLY, SPECIFIED_QUEUE | Required |
 replyToQueueName | String | Required if `replyType` is `SPECIFIED_QUEUE` |
-useRequestCorrelationId | Boolean. true or false | |
+useRequestCorrelationId | Boolean. Set to true to expect receiver to copy Request MessageID to Response CorrelationID. Set to false to generate new CorrelationID for Request. | Required if `replyType` is `SPECIFIED_QUEUE`. |
 messageFormat | AUTOMATIC, BYTES, TEXT | Required |
 poolingType | SESSION, CONNECTION | Required |
 sessionPoolingSettings | See [sessionPoolingSettings](#sessionPoolingSettings) | Optional. Set this property to override system defaults. |
