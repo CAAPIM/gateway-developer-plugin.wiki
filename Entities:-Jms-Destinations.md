@@ -85,7 +85,7 @@ providerType | "WebSphere MQ over LDAP", "TIBCO EMS", WebLogic JMS | Optional. R
 initialContextFactoryClassName | String | Required |
 jndiUrl | String | Required |
 jndiUsername | String | Optional |
-jndiPasswordRef | Reference to a stored password. (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) | Optional |
+jndiPasswordRef | Reference to a stored password (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) | Optional |
 jndiPassword | Plaintext password. | Optional |
 jndiProperties | | Optional |
 destinationType | "QUEUE", "TOPIC" | Required |
