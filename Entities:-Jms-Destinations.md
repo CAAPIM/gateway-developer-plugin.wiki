@@ -213,4 +213,4 @@ ENV.JMS_DESTINATION.jms-destination-demo: '{
                                              }
                                            }'
 ```
-This will create a JMS Destination  `my-jms-dest`.
+This will create a JMS Destination  `jms-destination-demo`.
