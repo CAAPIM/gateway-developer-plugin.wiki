@@ -95,7 +95,7 @@ destinationUsername | String | Optional |
 destinationPasswordRef | Reference to a stored password (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) | Optional |
 destinationPassword | Plaintext password | Optional |
 inboundDetail | See [inbounddetail](#inbounddetail) | Required for inbound JMS destination |
-outboundDetail | | Required for outbound JMS destination |
+outboundDetail | See [outboundDetail](#outboundDetail) | Required for outbound JMS destination |
 additionalProperties | | Optional |
 
 ## inboundDetail
@@ -105,7 +105,7 @@ acknowledgeType | ON_TAKE, ON_COMPLETION | Required |
 replyType | AUTOMATIC, NO_REPLY, SPECIFIED_QUEUE | Required |
 replyToQueueName | String | Required if `replyType` is `SPECIFIED_QUEUE` |
 useRequestCorrelationId | Boolean. true or false | |
-serviceResolutionSettings | | Optional |
+serviceResolutionSettings | See [serviceResolutionSettings](#serviceResolutionSettings) | Optional |
 failureQueueName | String | Optional. Applicable only when `acknowledgeType` is set to `ON_COMPLETION`. |
 numOfConsumerConnections | Integer | Optional |
 maxMessageSizeBytes | Integer. 0 for unlimited. | Optional |
@@ -126,8 +126,8 @@ replyToQueueName | String | Required if `replyType` is `SPECIFIED_QUEUE` |
 useRequestCorrelationId | Boolean. true or false | |
 messageFormat | AUTOMATIC, BYTES, TEXT | Required |
 poolingType | SESSION, CONNECTION | Required |
-sessionPoolingSettings | | Optional. Set this property to override system defaults. |
-connectionPoolingSettings | | Optional. Set this property to override system defaults. |
+sessionPoolingSettings | See [sessionPoolingSettings](#sessionPoolingSettings) | Optional. Set this property to override system defaults. |
+connectionPoolingSettings | See [connectionPoolingSettings](#connectionPoolingSettings) | Optional. Set this property to override system defaults. |
 template | Boolean. true or false | Required |
 
 ### sessionPoolingSettings
