@@ -87,7 +87,7 @@ jndiUrl | String | Required |
 jndiUsername | String | Optional |
 jndiPasswordRef | Reference to a stored password (see [Stored Passwords documentation](./Entities:-Stored-Passwords)) | Optional |
 jndiPassword | Plaintext password. | Optional |
-jndiProperties | | Optional |
+jndiProperties | key value pairs. | Optional |
 destinationType | "QUEUE", "TOPIC" | Required |
 connectionFactoryName | String | Required |
 destinationName | String | Required |
