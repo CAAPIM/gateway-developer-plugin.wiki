@@ -7,6 +7,7 @@ Types of environment values include:
 * context variables
 * service properties
 * JDBC connections
+* JMS destinations
 * listen ports
 * identity providers
 * passwords
