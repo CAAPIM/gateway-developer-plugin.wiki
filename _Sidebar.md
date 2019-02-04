@@ -1,4 +1,6 @@
 ### [Home](Home)
+### [Gateway Developer Plugin](Gateway Developer Plugin)
+### [Gateway Developer Plugin](Gateway Export Plugin)
 ### [Applying Environment](Applying-Environment)
 ### Entities:
 * [Cassandra Connections](./Entities:-Cassandra-Connections)
