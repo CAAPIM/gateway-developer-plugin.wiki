@@ -31,3 +31,10 @@ GatewayConnection {
 After this is added run `./gradlew build` in order to build a bundle and deployment package from a gateway solution located in `src/main/Gateway`. 
 The build will result in a deployment bundle and a deployment package in `build/gateway`.
 Run `gradle export` in order to export a gateway solution into `src/main/Gateway`.
+
+# Usage documentation
+
+Please check individual plugin documentations to get more details on configurations and functionalities:
+
+### [Developer Plugin](Gateway-Developer-Plugin)
+### [Export Plugin](Gateway-Export-Plugin)
