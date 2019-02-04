@@ -146,7 +146,7 @@ GatewayConnection {
 }
 ```
 
-## Using the Gateway Developer Plugin
+## Using the Gateway Export Plugin
 The plugin adds the following tasks:
 
 ### export-raw
