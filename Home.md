@@ -38,3 +38,4 @@ Please check individual plugin documentations to get more details on configurati
 
 ### [Developer Plugin](Gateway-Developer-Plugin)
 ### [Export Plugin](Gateway-Export-Plugin)
+### [Import Plugin](Gateway-Import-Plugin)
