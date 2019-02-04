@@ -1,4 +1,3 @@
-# Gateway Developer Plugin
 ## What gets built
 ### Deployment Bundle
 The deployment bundle is a bundle that contains the policies and other deployment artifact in the `src/main/Gateway`. 
