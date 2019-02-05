@@ -108,16 +108,16 @@ secrets:
   passwords:
     file: ./docker/passwords.properties
 ```
-# How it Works
+## How it Works
 When a container Gateway is started an Environment bundle is created from specified environment properties and available files on disk. 
 Once the environment bundle is created the deployment bundles are scanned to make sure that all required environment is available in the environment bundle. 
 If it is the gateway will start and load the environment bundle along with all the deployment bundles.
 
-## Providing Environment using gradle configuration
+# Providing Environment using Gradle configuration
 Another approach for the environment is to provide using gradle configuration specified into `build.gradle` file.
 This method is intended to be used for generating 'offline' environment bundles that can be distributed and deployed to other Gateway form factors. 
 
-## Examples
+## Example
 See the following `build.gradle` section specifying `environmentConfig` into `GatewaySourceConfig`:
 ```groovy
 GatewaySourceConfig {
@@ -144,3 +144,56 @@ GatewaySourceConfig {
 
 The configuration follow the same format that is defined for each type of entity, and it may be specified directly into the gradle file, or refer a yaml or json file that contains the configuration.
 When using files, the files doesn't have to contain only one entity, they can have multiple entity configurations and the required one will be loaded.
+
+## Managing different environments
+It's possible to modify the environment contained in the resulting generated bundle by setting various environment maps into gradle and choosing them with a project property.
+For example:
+
+```gradle
+// configuration for the environment bundle generation
+// profile 'test'
+project.ext.set ("testEnvironmentInfo", ['PASSWORD.pets-db-password': 'temp', "JDBC_CONNECTION.pets-db": "{\n" +
+        "\"driverClass\": \"com.l7tech.jdbc.mysql.MySQLDriver\",\n" +
+        "\"jdbcUrl\": \"jdbc:mysql://localhost:3306/test\",\n" +
+        "\"user\": \"admin\",\n" +
+        "\"passwordRef\": \"pets-db-password\",\n" +
+        "\"minimumPoolSize\": 3,\n" +
+        "\"maximumPoolSize\": 15,\n" +
+        "\"properties\": {\n" +
+        "   \"EnableCancelTimeout\": \"true\"\n" +
+        "}\n" +
+        "}",
+      "PROPERTY.gateway.log.levels":  "com.l7tech.server.policy.level = FINEST\n" +
+              "com.hazelcast.level = OFF"])
+
+// profile 'production'
+project.ext.set ("productionEnvironmentInfo", ['PASSWORD.pets-db-password': '14Uzx2(C.>z196I', "ENV.JDBC_CONNECTION.pets-db": "{\n" +
+        "\"driverClass\": \"com.l7tech.jdbc.mysql.MySQLDriver\",\n" +
+        "\"jdbcUrl\": \"jdbc:mysql://database.production.com:3306/production\",\n" +
+        "\"user\": \"admin\",\n" +
+        "\"passwordRef\": \"pets-db-password\",\n" +
+        "\"minimumPoolSize\": 3,\n" +
+        "\"maximumPoolSize\": 15,\n" +
+        "\"properties\": {\n" +
+        "   \"EnableCancelTimeout\": \"true\"\n" +
+        " }\n" +
+        "}",
+           "PROPERTY.gateway.log.levels":  "com.l7tech.server.policy.level = WARNING\n" +
+                   "com.hazelcast.level = WARNING"])
+
+GatewaySourceConfig {
+    // pick the chosen environment type, or if null use test by default
+    def environmentType = project.parent.properties['environmentType'] ?: 'test'
+    // select the environment config for the specified environment
+    environmentConfig = project.ext."${environmentType}EnvironmentInfo"
+}
+```
+
+The snippet above we have two different maps of environment configurations, `testEnvironmentInfo` and `productionEnvironmentInfo` which have different contents each.
+And in the `GatewaySourceConfig` section the `environmentConfig` is selected by loading the value of the property `environmentType` and appending to EnvironmentInfo to get the correct map.
+The property `environmentType` can be specified by command line parameter as shown below:
+
+```sh
+./gradlew build import-bundle -PenvironmentType=test
+./gradlew build import-bundle -PenvironmentType=production
+```
