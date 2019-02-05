@@ -69,6 +69,22 @@ dependencies {
 The above will add a dependency on a bundle called 'my-bundle'. With this added you can reference encapsulated assertions and policies from the dependent bundles. 
 Note that the `ext: 'bundle'` is required to specify that the bundle file extension is `.bundle` 
 
+## Adding Assertion Dependencies
+You can depend on other assertions by adding a dependency. For example:
+
+- for modular assertions
+```groovy
+dependencies {
+    modular group: 'my-assertion', name: 'my-assertion', version: '1.0.00', ext: 'aar'
+}
+```
+- for custom assertions
+```groovy
+dependencies {
+    customassertion group: 'my-assertion', name: 'my-assertion', version: '1.0.00', ext: 'jar'
+}
+```
+
 ## Customizing the Default Plugin Configuration
 You can customize the source solution directory location and the location to put the built bundle file by setting the `GatewaySourceConfig`. For example:
 ```groovy
