@@ -18,10 +18,10 @@ Types of environment values include:
 If your solution requires environment values, the need for them will be added to the deployment package but they will not have any values.
 
 # Providing Environment to a Gateway
-In General Environment can be providable in 2 ways.
+In General Environment can be providable in 3 ways.
 
 1. Via Environment Variables
-2. Via Files on Disk - This is not yet supported
+2. Via Files on Disk
 > Both approaches are needed in order to support different platforms and docker environments.
 3. Via build.gradle configuration parameters (to generate offline environment bundles only)
 
@@ -75,7 +75,7 @@ version: '3.4'
 services:
   gateway-dev:
     hostname: gateway-hostname
-    image: caapim/gateway:9.3.00
+    image: caapim/gateway:9.4.00
     ports:
       - "8443:8443"
     volumes:
