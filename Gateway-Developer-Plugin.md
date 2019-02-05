@@ -75,7 +75,7 @@ You can depend on other assertions by adding a dependency. For example:
 - for modular assertions
 ```groovy
 dependencies {
-    modular group: 'my-assertion', name: 'my-assertion', version: '1.0.00', ext: 'aar'
+    modularassertion group: 'my-assertion', name: 'my-assertion', version: '1.0.00', ext: 'aar'
 }
 ```
 - for custom assertions
