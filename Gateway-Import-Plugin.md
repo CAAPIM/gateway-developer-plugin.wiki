@@ -2,7 +2,7 @@
 The import plugin allow to install any bundle file to a currently running gateway.
 It will pick the specified bundle as a parameter and invoke restman on target specified gateway.
 
-## Specifying Gateway Import Connection Properties
+## Setting Gateway Import Connection Properties
 In order to import bundles to a gateway you need to specify Gateway Import Connection Properties. Below is a complete GatewayImportConnection configuration. Nothing is mandatory, so if not specified, all configurations have default values. The defaults are shown below.
 ```gradle
 GatewayConnection {
