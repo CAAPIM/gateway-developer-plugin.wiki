@@ -31,3 +31,7 @@ project.afterEvaluate {
     tasks.getByName("import-bundle").importFile = tasks.getByName("build-full-bundle").outputBundle
 }
 ```
+
+## Sample
+
+This [link](https://github.com/ca-api-gateway-examples/gateway-developer-example/blob/master/deployment/build.gradle) point to an example of usage mixing the import task with the environment configuration. In this example, it's possible to see usage for building a bundle, applying environment and uploading to an existing gateway instance.
