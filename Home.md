@@ -9,6 +9,7 @@ plugins {
     // the plus sign makes gradle pull always the latest version of the plugins
     id "com.ca.apim.gateway.gateway-developer-plugin" version "0.6.+"
     id "com.ca.apim.gateway.gateway-export-plugin" version "0.6.+"
+    id "com.ca.apim.gateway.gateway-import-plugin" version "0.6.+"
 }
 
 repositories {
