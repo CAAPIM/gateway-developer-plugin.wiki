@@ -70,9 +70,9 @@ ENV.CERTIFICATE.my-cert='{
                            "trustedForSigningServerCerts" : true,
                            "trustedAsSamlIssuer" : false,
                            "certificateData" : {
-                             "issuerName" : "my-cert",
-                             "serialNumber" : "123",
-                             "subjectName" : "my-cert",
+                             "issuerName" : "CN=cert-common-name, OU=cert-organisational-unit, O=cert-organisation, C=cert-country",
+                             "serialNumber" : 123,
+                             "subjectName" : "my-cert.com",
                              "encodedData" : "my-cert-data"
                            }
                          }'
