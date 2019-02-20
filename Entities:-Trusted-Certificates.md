@@ -70,7 +70,6 @@ ENV.CERTIFICATE.my-cert='{
                            "trustedForSigningClientCerts" : true,
                            "trustedForSigningServerCerts" : true,
                            "trustedAsSamlIssuer" : false,
-                           "certificateData" : {
                          }'
 ENV.CERTIFICATE_FILE.my-cert.pem: |-
         -----BEGIN CERTIFICATE-----
