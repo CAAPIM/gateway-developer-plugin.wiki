@@ -61,7 +61,7 @@ Additionally, you have to reference the PEM or DER certificate using `ENV.CERTIF
 
 ## Examples of PEM cert
 ```
-ENV.CERTIFICATE.my-cert='{
+ENV.CERTIFICATE.my-cert:'{
                            "verifyHostname" : false,
                            "trustedForSsl" : true,
                            "trustedAsSamlAttestingEntity" : false,
