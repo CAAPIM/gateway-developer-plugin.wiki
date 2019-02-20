@@ -57,7 +57,7 @@ The same JSON representation would look like:
 # Environment
 Certificate configuration is environment configuration. It is not added to a deployment bundle and must be specified as environment.
 In order to do so you can set an environment property with the name: `ENV.CERTIFICATE.<name>` where `<name>` is the name of the Certificate.
-Additionally, you have to reference the PEM or DER certificate using ENV.CERTIFICATE_FILE.name.<pem or der>/
+Additionally, you have to reference the PEM or DER certificate using `ENV.CERTIFICATE_FILE.<name>.<pem/der>`
 
 ## Examples of PEM cert
 ```
