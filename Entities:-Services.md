@@ -89,10 +89,10 @@ The same JSON representation would look like:
       ],
       "url": "/soap-project",
       "wsdl": {
+         "path": "soap project/soap-wsdl.wsdl"
          "rootUrl": "/url/for/wsdl/file",
          "soapVersion": "1.1",
          "wssProcessingEnabled": true,
-         "wsdlXml": "content from wsdl file"
          }
       }
    }
