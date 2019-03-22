@@ -4,7 +4,7 @@ The service configuration file is expected to be in the `config` directory. It s
 An example `services.yml` file would look like:
 ```yaml
   example project/internal-service:
-    policy: example project/policy.xml
+    policy: "example project/policy.xml"
     httpMethods:
     - GET
     - POST
@@ -15,22 +15,22 @@ An example `services.yml` file would look like:
       key: "value"
       key.1: "value.1"
   example project/external-service:
-    policy: example project/policy.xml
+    policy: "example project/policy.xml"
     httpMethods:
     - POST
     - PUT
     url: "/example-project"
   soap project/soap-service:
-    policy: soap project/soap-policy.xml
+    policy: "soap project/soap-policy.xml"
     httpMethods:
     - POST
     - GET
     url: "/soap-project"
     wsdl:
+      path: "soap project/soap-wsdl.wsdl"
       rootUrl: "/url/for/wsdl/file"
       soapVersion: "1.1"
       wssProcessingEnabled: true
-      wsdlXml: "content from wsdl file"
   ```
 The above example will expose total three services, two services using the same underlying policy and third one a soap service:
 * A service called `internal-service` at `/example`
