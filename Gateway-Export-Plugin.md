@@ -88,9 +88,9 @@ There is a blacklist of characters for policy names that will be converted into 
 | " |
 | / |
 | \ |
-| | |
+| \| |
 | ? |
 | * |
-| NULL |
+| \0 or null |
 
 As an example, expect a policy name like "example/:service/<name" to become "example-service-name". Any duplicates after conversion will return an error "Error -> Duplicate name found while exporting string with invalid characters: ".
