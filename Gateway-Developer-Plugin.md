@@ -69,6 +69,9 @@ dependencies {
 The above will add a dependency on a bundle called 'my-bundle'. With this added you can reference encapsulated assertions and policies from the dependent bundles. 
 Note that the `ext: 'bundle'` is required to specify that the bundle file extension is `.bundle` 
 
+Policies within the dependency bundle can be overridden by local policies in the repository. 
+As an example if there is a policy under 'my-bundle/my-bundle-extension' in the repository, it will take precedence over the policy in 'my-bundle'.
+
 ## Adding Assertion Dependencies
 You can depend on other assertions by adding a dependency. For example:
 
