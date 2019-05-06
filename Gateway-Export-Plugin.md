@@ -76,3 +76,21 @@ There are some default entities that are not exported unless they are explicitly
 | ------------- |-------------  |
 | Identity Provider | Internal Identity Provider |
 | Private Key      | *ssl* or *SSL*      |  
+
+## Blacklist Characters Converted
+There is a blacklist of characters for policy names that will be converted into "-" during export.
+
+| Blacklist Characters |
+| ------------- |
+| < |
+| > |
+| : |
+| " |
+| / |
+| \ |
+| | |
+| ? |
+| * |
+| NULL |
+
+As an example, expect a policy name like "example/:service/<name" to become "example-service-name". Any duplicates after conversion will return an error "Error -> Duplicate name found while exporting string with invalid characters: ".
