@@ -1,5 +1,3 @@
-# Known Issues
-
 ## Multiple l7:Resource elements found when exporting
 
 If there is the following message while running export task:
