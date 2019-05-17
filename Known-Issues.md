@@ -15,5 +15,6 @@ Unsupported SOAP services state for:
 * Gateway Management Service (/wsman)
 * Services with WSDL **and** XSD definitions
 
-### Workaround
-* Move any unsupported service out of the desired folder so the export task does not attempt to export it.
+### Workarounds
+* Delete Gateway Management Service if present
+* Edit SOAP services and remove any XSDs, leaving only the WSDL.
