@@ -18,3 +18,5 @@
 * [Static Properties](./Entities:-Static-Properties)
 * [Stored Passwords](./Entities:-Stored-Passwords)
 * [Trusted Certificates](./Entities:-Trusted-Certificates)
+
+### [Known Issues](Known Issues)
