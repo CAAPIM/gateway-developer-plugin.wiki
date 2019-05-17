@@ -19,4 +19,4 @@
 * [Stored Passwords](./Entities:-Stored-Passwords)
 * [Trusted Certificates](./Entities:-Trusted-Certificates)
 
-### [Known Issues](Known Issues)
+### [Known Issues](Known-Issues)
