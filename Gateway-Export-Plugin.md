@@ -77,6 +77,17 @@ There are some default entities that are not exported unless they are explicitly
 | Identity Provider | Internal Identity Provider |
 | Private Key      | *ssl* or *SSL*      |  
 
+## Secure Information Not Exported
+Some values are sensitive, and by default Gateway does not export them as plain text, they are exported encrypted.
+However, only the Gateway has the ability to decrypt them, so to avoid exposure on encryption standards, those values are ignored and only the existence of the entity is exported.
+
+| Type          | 
+| ------------- |
+| Stored Passwords | 
+| Private Keys      | 
+
+For these entities, the export task will only create a file with their names and other miscellaneous properties, but the actual values for them need to be specified when providing them as environment properties.
+ 
 ## Blacklist Characters Converted
 There is a blacklist of characters for policy names that will be converted into "-" during export.
 
