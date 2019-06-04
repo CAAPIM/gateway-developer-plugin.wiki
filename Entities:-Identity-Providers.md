@@ -57,6 +57,22 @@ Identity provider configuration is environment configuration. It is not added to
 In order to do so you can set an environment property with the name: `ENV.IDENTITY_PROVIDER.<name>` where `<name>` is the name of the identity provider.
 
 ## Examples
+YAML:
+```
+ENV.IDENTITY_PROVIDER.oauth: |-
+        type: BIND_ONLY_LDAP
+        properties:
+          key1: value1
+          key2: value2
+        identityProviderDetail:
+          serverUrls:
+            - ldap://host:port
+            - ldap://host:port2
+          useSslClientAuthentication: false
+          bindPatternPrefix: somePrefix
+          bindPatternSuffix: someSuffix
+```
+JSON:
 ```
 ENV.IDENTITY_PROVIDER.oauth='{
                                "type" : "BIND_ONLY_LDAP",
