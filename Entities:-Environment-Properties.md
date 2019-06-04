@@ -184,4 +184,4 @@ To set a global (cluster) property named `my-api-url` to `http://example.com` se
 
 To set a service property named `fast-mode` to `true` for service `service-name` set an environment parameter `ENV.SERVICE_PROPERTY.service-name.fast-mode=true` 
 
-To set a context variable named `rate-limit` to `1000` for policy `policy-name` set an environment parameter `ENV.CONTEXT_PROPERTY.policy-name.rate-limit=1000` 
+To set a context variable named `rate-limit` to `1000` for policy `policy-name` set an environment parameter `ENV.CONTEXT_VARIABLE_PROPERTY.policy-name.rate-limit=1000` 
