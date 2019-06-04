@@ -48,6 +48,20 @@ Cassandra Connection configuration is environment configuration. It is not added
 In order to do so you can set an environment property with the name: `ENV.CASSANDRA_CONNECTION.<name>` where `<name>` is the name of the Cassandra Connection.
 
 ## Examples
+YAML:
+```
+ENV.CASSANDRA_CONNECTION.Test: |-
+ keyspace: Test
+ contactPoint: Test
+ port: 9042
+ username: test
+ storedPasswordName: gateway
+ compression: LZ4
+ ssl: true
+ properties:
+   keepAlive: 'true'
+```
+JSON:
 ```
 ENV.CASSANDRA_CONNECTION.Test: '{
                                       "keyspace": "Test",
