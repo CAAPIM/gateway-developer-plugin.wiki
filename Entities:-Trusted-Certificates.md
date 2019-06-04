@@ -60,6 +60,19 @@ In order to do so you can set an environment property with the name: `ENV.CERTIF
 Additionally, you have to reference the PEM or DER certificate using `ENV.CERTIFICATE_FILE.<name>.<pem/der>`
 
 ## Examples of PEM cert
+YAML:
+```
+ENV.CERTIFICATE.my-cert: |-
+        verifyHostname: false
+        trustedForSsl: true
+        trustedAsSamlAttestingEntity: false
+        trustAnchor: true
+        revocationCheckingEnabled: true
+        trustedForSigningClientCerts: true
+        trustedForSigningServerCerts: true
+        trustedAsSamlIssuer: false
+```
+JSON:
 ```
 ENV.CERTIFICATE.my-cert:'{
                            "verifyHostname" : false,
@@ -69,7 +82,7 @@ ENV.CERTIFICATE.my-cert:'{
                            "revocationCheckingEnabled" : true,
                            "trustedForSigningClientCerts" : true,
                            "trustedForSigningServerCerts" : true,
-                           "trustedAsSamlIssuer" : false,
+                           "trustedAsSamlIssuer" : false
                          }'
 ENV.CERTIFICATE_FILE.my-cert.pem: |-
         -----BEGIN CERTIFICATE-----
