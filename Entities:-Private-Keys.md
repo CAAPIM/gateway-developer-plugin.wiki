@@ -35,6 +35,13 @@ In order to do so you can set an environment property with the name: `ENV.PRIVAT
 Additionally, it is mandatory that the folder containing the private key files is mounted to the container in the following path: `/opt/SecureSpan/Gateway/node/default/etc/bootstrap/env/privateKeys`. This is required for the environment configuration to load the p12 files into the Gateway.
 
 ## Examples
+YAML:
+```
+ENV.PRIVATE_KEY.my-key=: |-
+        algorithm: RSA
+        keyPassword: ''
+```
+JSON:
 ```
 ENV.PRIVATE_KEY.my-key='{ "algorithm": "RSA", "keyPassword": "" }'
 ```
