@@ -4,6 +4,10 @@
 
 The Gateway developer plugin can be used to develop Gateway configuration.
 
+# Disclaimer
+The plugins described in this documentation are in still beta phase. Please use with caution and support will be provided on a best-effort basis.
+Bug reports are welcome and much appreciated, please add into this repository [issues](https://github.com/ca-api-gateway/gateway-developer-plugin/issues) section.
+
 # Usage
 In order to use this plugin add the following you your gradle file:
 
