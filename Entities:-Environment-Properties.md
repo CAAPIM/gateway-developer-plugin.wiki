@@ -1,7 +1,12 @@
 This is a standard java properties file that contains the different environment properties to configure on the Gateway. 
-The environment properties configuration file is expected to be in the `config` directory. It should be called `env.properties`.
+The environment properties configuration file is expected to be in the `config` directory. 
+It can have 3 possible names, depending on where the property should be applied to:
 
-An example `env.properties` file might look like:
+* global-env.properties: for cluster properties
+* service-env.properties: for service properties
+* context-env.properties: for context variable properties
+
+An example `*-env.properties` file might look like:
 ```properties
   gateway.my-env-property=This is a properties value
   another-property=\
