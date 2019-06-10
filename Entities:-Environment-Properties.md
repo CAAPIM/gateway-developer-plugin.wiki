@@ -2,9 +2,9 @@ This is a standard java properties file that contains the different environment 
 The environment properties configuration file is expected to be in the `config` directory. 
 It can have 3 possible names, depending on where the property should be applied to:
 
-* global-env.properties: for cluster properties
-* service-env.properties: for service properties
-* context-env.properties: for context variable properties
+* `global-env.properties`: for cluster properties
+* `service-env.properties`: for service properties
+* `context-env.properties`: for context variable properties
 
 An example `*-env.properties` file might look like:
 ```properties
