@@ -1,5 +1,6 @@
+The Gateway Export plugin exports current configurations from an existing Gateway, converts them into the plugin format, and stores it in the local directory structure, allowing for pushing to a VCS system.
 ## Specifying Gateway Export and Gateway Connection Properties
-In order to export from a gateway you need to specify Gateway Export properties and Gateway connection properties. Below is a complete GatewayExportConfig and GatewayConnection configuration. At a minimum you currently need to provide the `folderPath` and the `url`. If the `userName` and `userPass` are not specified they are defaulted to `admin` and `password` respectively.
+In order to export from a Gateway you need to specify Gateway Export properties and Gateway connection properties. Below is a complete GatewayExportConfig and GatewayConnection configuration. At a minimum, you'll need to provide the `folderPath` and `url`. If `userName` and `userPass` are not specified, they'll be defaulted to `admin` and `password` respectively.
 ```gradle
 
 GatewayExportConfig {
@@ -17,7 +18,7 @@ GatewayConnection {
 The plugin adds the following tasks:
 
 ### export-raw
-This will export a bundle from the gateway using the configuration from the GatewayConnection. It will save the exported bundle to: `build/gateway/<project-name>.raw.bundle`
+This will export a bundle from the Gateway using the configuration from the GatewayConnection. It will save the exported bundle to: `build/gateway/<project-name>.raw.bundle`
 
 ### sanitize-export
 This will sanitize an exported bundle. It will save the sanitized bundle to: `build/gateway/<project-name>.sanitized.bundle`
@@ -78,7 +79,7 @@ There are some default entities that are not exported unless they are explicitly
 | Private Key      | *ssl* or *SSL*      |  
 
 ## Secure Information Not Exported
-Some values are sensitive, and by default Gateway does not export them as plain text, they are exported encrypted.
+Some values are sensitive, and by default the Gateway does not export them as plain text, they are exported encrypted.
 However, only the Gateway has the ability to decrypt them, so to avoid exposure on encryption standards, those values are ignored and only the existence of the entity is exported.
 
 | Type          | 
