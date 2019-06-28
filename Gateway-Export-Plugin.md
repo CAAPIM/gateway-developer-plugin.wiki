@@ -25,16 +25,16 @@ GatewayConnection {
 The plugin adds the following tasks:
 
 ### export-raw
-This will export a bundle from the Gateway using the configuration from the GatewayConnection. It will save the exported bundle to: `build/gateway/<project-name>.raw.bundle`
+Exports a bundle from the Gateway using the configuration from the GatewayConnection. It will save the exported bundle to: `build/gateway/<project-name>.raw.bundle`
 
 ### sanitize-export
-This will sanitize an exported bundle. It will save the sanitized bundle to: `build/gateway/<project-name>.sanitized.bundle`
+Sanitizes an exported bundle. It will save the sanitized bundle to: `build/gateway/<project-name>.sanitized.bundle`
 
 ### export
-This will export and explode the bundle to `src/main/gateway`. This can then be locally modified and checked into a version control repository.
+Exports and explodes the bundle to `src/main/gateway`. This can then be locally modified and checked into a version control repository.
 
 ### clean-export
-This will delete everything in the `src/main/gateway` directory.
+Deletes everything in the `src/main/gateway` directory.
 
 ## Customizing the Default Plugin Configuration
 You can customize the source solution directory location and the location to put the built bundle file by setting the `GatewaySourceConfig`. For example:
@@ -67,7 +67,7 @@ Add the following to your `GatewayExportConfig`:
  }
  ```
 ### Entities Available for Export
-The following entities are available:
+The following entity types are available:
 * [[Cassandra Connections|Entities: Cassandra Connections]]
 * [[Encapsulated Assertions|Entities: Encapsulated Assertions]]
 * [[Environment Properties|Entities: Environment Properties]]
