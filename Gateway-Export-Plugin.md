@@ -77,7 +77,7 @@ The following entities are available:
 * [[Trusted Certificates|Entities: Trusted Certificates]]
 
 ### Entities Not Exported by Default
-There are some default entities that are not exported unless they are explicitly listed in the exportEntities:
+The following entities that are not exported unless explicitly listed in the 'exportEntities' parameter:
 
 | Type          | Name          |
 | ------------- |-------------  |
