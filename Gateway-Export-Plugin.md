@@ -1,5 +1,5 @@
 ##### Table of Contents  
-[Using the Gateway Export Plugin](#Using the Gateway Export Plugin)  
+[Using the Gateway Export Plugin](#specifying-gateway-export-and-gateway-connection-properties)  
 [Entities](#Entities)
 
 The Gateway Export plugin exports current configurations from an existing Gateway, converts them into the plugin format, and stores it in the local directory structure, allowing for pushing to a VCS system.
