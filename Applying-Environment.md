@@ -2,10 +2,10 @@
 [About Environments](#about-environments)
 
 # About Environments
-When a deployment package is built it contains the behaviour and configurations to apply to a Gateway. It is static configuration, think of it as code.
-A deployment package does not contain any environment values. For example, it would not contain the database credentials for a database because those would be different in different environments.
+When a deployment package is built it contains the behavior and static configurations to be applied to a Gateway. Because the configuration is static, you can think of it as code.
+On the other hand, a deployment package does not contain any environment values because such values are non-static and dependent on the environment. For example, it would not contain the database credentials for a database because those would be different in different environments.
 
-Types of environment values include:
+Types of environment-sensitive values include:
 * global(cluster) properties
 * context variables
 * service properties
@@ -18,7 +18,7 @@ Types of environment values include:
 * private keys
 * etc...
 
-If your solution requires environment values, the need for them will be added to the deployment package but they will not have any values.
+If your Gateway solution requires environment values, the need for them will be added to the deployment package but they will not have any values.
 
 # Providing Environment to a Gateway
 In General Environment can be providable in 3 ways.
