@@ -60,9 +60,9 @@ Add the following to your `GatewayExportConfig`:
  
 The following entities are available:
 * [[Cassandra Connections|Entities: Cassandra Connections]]
-* Encapsulated Assertions
-* Environment Properties
-* Identity Providers
+* [[Encapsulated Assertions|Entities: Encapsulted Assertions]]
+* [[Environment Properties|Entities: Environment Properties]]
+* [[Identity Providers|Entities: Identity Providers]]
 * JDBC Connections
 * JMS Destinations
 * Listen Ports
