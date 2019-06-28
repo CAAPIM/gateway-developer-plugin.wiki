@@ -59,7 +59,7 @@ Add the following to your `GatewayExportConfig`:
  ```
  
 The following entities are available:
-* [Cassandra Connections](Cassandra Connections)
+* [[Cassandra Connections|Cassandra Connections]]
 * Encapsulated Assertions
 * Environment Properties
 * Identity Providers
