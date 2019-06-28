@@ -1,4 +1,7 @@
-# What is Environment?
+####Table of Contents
+[About Environments](#about-environments)
+
+# About Environments
 When a deployment package is built it contains the behaviour and configurations to apply to a Gateway. It is static configuration, think of it as code.
 A deployment package does not contain any environment values. For example, it would not contain the database credentials for a database because those would be different in different environments.
 
