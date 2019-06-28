@@ -9,7 +9,7 @@ Using the plugins allow you to realize the following benefits:
 * Enables policy developers to create build packages with all the required configurations to run a solution in the Gateway.
 * Ensures that configurations can be applied across different environments (e.g., development, testing or production) so that the Gateway solution can behave consistently regardless of environment.
 
-## Usage documentation
+## Dive Deeper
 
 Refer to the following wiki pages for more details on the configurations and functionalities for each of the tools in the CA Gateway Developer tool set:
 
