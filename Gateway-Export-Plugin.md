@@ -1,8 +1,8 @@
 ##### Table of Contents  
 - [Specifying Gateway Export and Gateway Connection Properties](#specifying-gateway-export-and-gateway-connection-properties)
 - [Using the Gateway Export Plugin](#using-the-gateway-export-plugin)  
-- [Entities](#Entities)
 - [Customizing the Default Plugin Configuration](#customizing-the-default-plugin-configuration)
+- [Entities](#Entities)
 
 The Gateway Export plugin exports current configurations from an existing Gateway, converts them into the plugin format, and stores it in the local directory structure, allowing for pushing to a VCS system.
 ## Specifying Gateway Export and Gateway Connection Properties
@@ -101,7 +101,7 @@ However, only the Gateway has the ability to decrypt them, so to avoid exposure 
 
 For these entities, the export task will only create a file with their names and other miscellaneous properties, but the actual values for them need to be specified when providing them as environment properties.
  
-## Blacklist Characters Converted
+## Blacklist Characters
 There is a blacklist of characters for policy names that will be converted into "-" during export.
 
 | Blacklist Characters |
