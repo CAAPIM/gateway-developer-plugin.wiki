@@ -1,11 +1,12 @@
-# About This Wiki
-[![Maven Central](https://img.shields.io/maven-central/v/com.ca.apim.gateway/gateway-developer-plugin.svg)](https://search.maven.org/artifact/com.ca.apim.gateway/gateway-developer-plugin)
-[![Gradle Plugin](https://img.shields.io/maven-metadata/v/https/plugins.gradle.org/m2/com/ca/apim/gateway/gateway-developer-plugin/com.ca.apim.gateway.gateway-developer-plugin.gradle.plugin/maven-metadata.xml.svg?label=gradle-plugin)](https://plugins.gradle.org/plugin/com.ca.apim.gateway.gateway-developer-plugin)
 ##### Table of Contents  
 - [About This Wiki](#about-this-wiki)
 - [Dive Deeper](#dive-deeper)
 - [Disclaimer](#disclaimer)
 - [Getting Started](#getting-started)
+
+# About This Wiki
+[![Maven Central](https://img.shields.io/maven-central/v/com.ca.apim.gateway/gateway-developer-plugin.svg)](https://search.maven.org/artifact/com.ca.apim.gateway/gateway-developer-plugin)
+[![Gradle Plugin](https://img.shields.io/maven-metadata/v/https/plugins.gradle.org/m2/com/ca/apim/gateway/gateway-developer-plugin/com.ca.apim.gateway.gateway-developer-plugin.gradle.plugin/maven-metadata.xml.svg?label=gradle-plugin)](https://plugins.gradle.org/plugin/com.ca.apim.gateway.gateway-developer-plugin)
 
 The Gateway Developer plugin is part of the Gateway Developer suite of open source tools developed by CA Technologies to help policy development teams manage the full cycle of policy development. It is offered as an alternative to the existing Gateway Migration Utility (GMU) tool and is designed to optimize a GitOps-centric Continuous Integration and Continuous Development (CI/CD) workflow.
 
