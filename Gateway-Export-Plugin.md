@@ -59,16 +59,20 @@ Add the following to your `GatewayExportConfig`:
  ```
  
 The following entities are available:
-* clusterProperties
-* identityProviders
-* jdbcConnections
-* listenPorts
-* privateKeys
-* passwords
-* certificates
-* cassandraConnections
-* scheduledTasks
-* jmsDestinations
+*[Cassandra Connections](Cassandra Connections)
+*Encapsulated Assertions
+*Environment Properties
+*Identity Providers
+*JDBC Connections
+*JMS Destinations
+*Listen Ports
+*Policy Backed Services
+*Private Keys
+*Scheduled Tasks
+*Services
+*Static Properties
+*Stored Passwords
+*Trusted Certificates
 
 ## Entities Not Exported
 There are some default entities that are not exported unless they are explicitly listed in the exportEntities:
