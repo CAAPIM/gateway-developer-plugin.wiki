@@ -1,3 +1,11 @@
+##### Table of Contents  
+- [What Gets Built](#what-gets-built)
+- [Dealing with Environment Configuration](#dealing-with-environment-configuration)
+- [Expected Source Directory Organization](#expected-source-directory-organization)
+- [Adding Bundle Dependencies](#adding-bundle-dependencies)
+- [Adding Assertion Dependencies](#adding-assertion-dependencies)
+
+
 ## What gets built
 ### Deployment Bundle
 The deployment bundle is a bundle that contains the policies and other deployment artifact in the `src/main/Gateway`. 
