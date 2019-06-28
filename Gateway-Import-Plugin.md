@@ -1,4 +1,8 @@
-## Usage
+##### Table of Contents  
+- [Setting Gateway Import Connection Properties](#setting-gateway-import-connection-properties)
+- [Using the Gateway Import Plugin](#using-the-gateway-import-plugin)
+- [Sample](#sample)
+
 The import plugin allow to install any bundle file to a currently running gateway.
 It will pick the specified bundle as a parameter and invoke restman on target specified gateway.
 
