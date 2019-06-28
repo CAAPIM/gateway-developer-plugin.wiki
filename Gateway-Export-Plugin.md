@@ -74,6 +74,9 @@ The following entities are available:
 * [[Stored Passwords|Entities: Stored Passwords]]
 * [[Trusted Certificates|Entities: Trusted Certificates]]
 
+| * [[Cassandra Connections|Entities: Cassandra Connections]] * [[Encapsulated Assertions|Entities: Encapsulated Assertions]] * [[Environment Properties|Entities: Environment Properties]] * [[Identity Providers|Entities: Identity Providers]] * [[JDBC Connections|Entities: JDBC Connections]] * [[JMS Destinations|Entities: JMS Destinations]] * [[Listen Ports|Entities: Listen Ports]] | * [[Policy Backed Services|Entities: Policy Backed Services]] * [[Private Keys|Entities: Private Keys]] * [[Scheduled Tasks|Entities: Scheduled Tasks]] * [[Services|Entities: Services]] * [[Static Properties|Entities: Static Properties]] * [[Stored Passwords|Entities: Stored Passwords]] * [[Trusted Certificates|Entities: Trusted Certificates]] |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
 ## Entities Not Exported
 There are some default entities that are not exported unless they are explicitly listed in the exportEntities:
 
