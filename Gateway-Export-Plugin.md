@@ -39,8 +39,10 @@ GatewayExportConfig {
 }
 ```
 The above will make the solution directory `export/gateway/solution`. It will put the raw bundle export file in `gateway/raw-bundle.bundle`. It will put the sanitized bundle file in `gateway/sanitized-bundle.bundle`.
+
+##Entities
  
-## Requiring Entities on Export
+### Requiring Entities on Export
 You can require entities to export by adding them to the `GatewayExportConfig`. 
 For example, to force the export of:
 * listen ports with name `public-port` and `internal-access`
@@ -57,6 +59,7 @@ Add the following to your `GatewayExportConfig`:
     ]
  }
  ```
+###Entities Available for Export
 The following entities are available:
 * [[Cassandra Connections|Entities: Cassandra Connections]]
 * [[Encapsulated Assertions|Entities: Encapsulated Assertions]]
@@ -73,7 +76,7 @@ The following entities are available:
 * [[Stored Passwords|Entities: Stored Passwords]]
 * [[Trusted Certificates|Entities: Trusted Certificates]]
 
-## Entities Not Exported
+### Entities Not Exported by Default
 There are some default entities that are not exported unless they are explicitly listed in the exportEntities:
 
 | Type          | Name          |
@@ -81,7 +84,7 @@ There are some default entities that are not exported unless they are explicitly
 | Identity Provider | Internal Identity Provider |
 | Private Key      | *ssl* or *SSL*      |  
 
-## Secure Information Not Exported
+### Secure Information Not Exported
 Some values are sensitive, and by default the Gateway does not export them as plain text, they are exported encrypted.
 However, only the Gateway has the ability to decrypt them, so to avoid exposure on encryption standards, those values are ignored and only the existence of the entity is exported.
 
