@@ -60,15 +60,15 @@ Add the following to your `GatewayExportConfig`:
  
 The following entities are available:
 * [[Cassandra Connections|Entities: Cassandra Connections]]
-* [[Encapsulated Assertions|Entities: Encapsulted Assertions]]
+* [[Encapsulated Assertions|Entities: Encapsulated Assertions]]
 * [[Environment Properties|Entities: Environment Properties]]
 * [[Identity Providers|Entities: Identity Providers]]
-* JDBC Connections
-* JMS Destinations
-* Listen Ports
-* Policy Backed Services
-* Private Keys
-* Scheduled Tasks
+* [[JDBC Connections|Entities: JDBC Connections]]
+* [[JMS Destinations|Entities: JMS Destinations]]
+* [[Listen Ports|Entities: Listen Ports]]
+* [[Policy Backed Services|Entities: Policy Backed Services]]
+* [[Private Keys|Entities: Private Keys]]
+* [[Scheduled Tasks|Entities: Scheduled Tasks]]
 * Services
 * Static Properties
 * Stored Passwords
