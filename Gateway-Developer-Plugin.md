@@ -5,6 +5,7 @@
 - [Expected Source Directory Organization](#expected-source-directory-organization)
 - [Adding Bundle Dependencies](#adding-bundle-dependencies)
 - [Adding Assertion Dependencies](#adding-assertion-dependencies)
+- [Customizing the Default Plugin Configuration](#customizing-the-default-plugin-configuration)
 
 
 ## What gets built
