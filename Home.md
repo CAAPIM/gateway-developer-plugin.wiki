@@ -19,7 +19,7 @@ Refer to the following wiki pages for more details on the configurations and fun
 
 And don't forget to use the Table of Contents on the right-hand side to navigate the wiki. Stay tuned for more content!
 
-# Disclaimer
+## Disclaimer
 The plugins described in this GitHub repo and wiki are in still beta phase. Please use with caution and support will be provided on a best-effort basis.
 Bug reports are welcome and much appreciated, please add into this repository [issues](https://github.com/ca-api-gateway/gateway-developer-plugin/issues) section.
 
