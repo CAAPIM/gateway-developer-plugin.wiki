@@ -69,10 +69,10 @@ The following entities are available:
 * [[Policy Backed Services|Entities: Policy Backed Services]]
 * [[Private Keys|Entities: Private Keys]]
 * [[Scheduled Tasks|Entities: Scheduled Tasks]]
-* Services
-* Static Properties
-* Stored Passwords
-* Trusted Certificates
+* [[Services|Entities: Services]]
+* [[Static Properties|Entities: Static Properties]]
+* [[Stored Passwords|Entities: Stored Passwords]]
+* [[Trusted Certificates|Entities: Trusted Certificates]]
 
 ## Entities Not Exported
 There are some default entities that are not exported unless they are explicitly listed in the exportEntities:
