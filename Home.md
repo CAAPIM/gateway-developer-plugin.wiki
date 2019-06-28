@@ -13,6 +13,16 @@ Using the plugins allow you to realize the following benefits:
 The plugins described in this GitHub repo and wiki are in still beta phase. Please use with caution and support will be provided on a best-effort basis.
 Bug reports are welcome and much appreciated, please add into this repository [issues](https://github.com/ca-api-gateway/gateway-developer-plugin/issues) section.
 
+## Usage documentation
+
+Please check the following wiki pages for more details on the configurations and functionalities for each of the tools in the CA Gateway Developer tool set:
+
+### [Developer Plugin](Gateway-Developer-Plugin)
+### [Export Plugin](Gateway-Export-Plugin)
+### [Import Plugin](Gateway-Import-Plugin)
+
+Stay tuned for more content!
+
 # Getting Started
 We recommend that you give the Developer plugin a try first. In order to use this plugin add the following you your gradle file:
 
@@ -44,11 +54,3 @@ GatewayConnection {
 After this is added run `./gradlew build` in order to build a bundle and deployment package from a gateway solution located in `src/main/Gateway`. 
 The build will result in a deployment bundle and a deployment package in `build/gateway`.
 Run `gradle export` in order to export a gateway solution into `src/main/Gateway`.
-
-# Usage documentation
-
-Please check individual plugin documentations to get more details on configurations and functionalities:
-
-### [Developer Plugin](Gateway-Developer-Plugin)
-### [Export Plugin](Gateway-Export-Plugin)
-### [Import Plugin](Gateway-Import-Plugin)
