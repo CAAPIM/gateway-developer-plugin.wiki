@@ -1,5 +1,5 @@
 ##### Table of Contents  
-[Specifying Gateway Export and Gateway Connection Properties](#specifying-gateway-export-and-gateway-connection-properties
+[Specifying Gateway Export and Gateway Connection Properties](#specifying-gateway-export-and-gateway-connection-properties)
 [Using the Gateway Export Plugin](#using-the-gateway-export-plugin)  
 [Entities](#Entities)
 [Customizing the Default Plugin Configuration](#customizing-the-default-plugin-configuration)
