@@ -30,7 +30,7 @@ The plugins described in this GitHub repo and wiki are in still beta phase. Plea
 Bug reports are welcome and much appreciated, please add into this repository [issues](https://github.com/ca-api-gateway/gateway-developer-plugin/issues) section.
 
 # Getting Started
-We recommend that you give the Developer plugin a try first. In order to use this plugin add the following you your gradle file:
+We recommend that you give the Developer plugin a try first. In order to use this plugin add the following to your gradle file:
 
 ```groovy
 plugins {
