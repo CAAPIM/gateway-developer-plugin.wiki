@@ -1,7 +1,7 @@
 ##### Table of Contents  
 - [What Gets Built](#what-gets-built)
 - [Dealing with Environment Configuration](#dealing-with-environment-configuration)
-- [Additional Gateway Developer Plugin Tasks](##Additional-Gateway-Developer-Plugin-Tasks
+- [Additional Gateway Developer Plugin Tasks](##Additional-Gateway-Developer-Plugin-Tasks)
 - [Expected Source Directory Organization](#expected-source-directory-organization)
 - [Adding Bundle Dependencies](#adding-bundle-dependencies)
 - [Adding Assertion Dependencies](#adding-assertion-dependencies)
