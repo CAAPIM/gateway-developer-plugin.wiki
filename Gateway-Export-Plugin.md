@@ -1,3 +1,7 @@
+##### Table of Contents  
+[Using the Gateway Export Plugin](Using the Gateway Export Plugin)  
+[Entities](Entities)
+
 The Gateway Export plugin exports current configurations from an existing Gateway, converts them into the plugin format, and stores it in the local directory structure, allowing for pushing to a VCS system.
 ## Specifying Gateway Export and Gateway Connection Properties
 In order to export from a Gateway you need to specify Gateway Export properties and Gateway connection properties. Below is a complete GatewayExportConfig and GatewayConnection configuration. At a minimum, you'll need to provide the `folderPath` and `url`. If `userName` and `userPass` are not specified, they'll be defaulted to `admin` and `password` respectively.
