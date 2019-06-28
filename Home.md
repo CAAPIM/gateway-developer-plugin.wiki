@@ -10,7 +10,7 @@ Using the plugins allow you to realize the following benefits:
 * Ensures that configurations can be applied across different environments (e.g., development, testing or production) so that the Gateway solution can behave consistently regardless of environment.
 
 # Disclaimer
-The plugins described in this documentation are in still beta phase. Please use with caution and support will be provided on a best-effort basis.
+The plugins described in this GitHub repo and wiki are in still beta phase. Please use with caution and support will be provided on a best-effort basis.
 Bug reports are welcome and much appreciated, please add into this repository [issues](https://github.com/ca-api-gateway/gateway-developer-plugin/issues) section.
 
 # Getting Started
