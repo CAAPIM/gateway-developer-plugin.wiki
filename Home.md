@@ -2,7 +2,12 @@
 [![Maven Central](https://img.shields.io/maven-central/v/com.ca.apim.gateway/gateway-developer-plugin.svg)](https://search.maven.org/artifact/com.ca.apim.gateway/gateway-developer-plugin)
 [![Gradle Plugin](https://img.shields.io/maven-metadata/v/https/plugins.gradle.org/m2/com/ca/apim/gateway/gateway-developer-plugin/com.ca.apim.gateway.gateway-developer-plugin.gradle.plugin/maven-metadata.xml.svg?label=gradle-plugin)](https://plugins.gradle.org/plugin/com.ca.apim.gateway.gateway-developer-plugin)
 
-Gateway Developer Tools is a suite of open source plugins developed by CA Technologies to help policy development teams manage the full cycle of policy development. It is offered as an alternative to the existing Gateway Migration Utility (GMU) tool and is designed to optimize a Continuous Integration and Continuous Development (CI/CD) workflow.
+The Gateway Developer plugin is part of the Gateway Developer suite of open source tools developed by CA Technologies to help policy development teams manage the full cycle of policy development. It is offered as an alternative to the existing Gateway Migration Utility (GMU) tool and is designed to optimize a GitOps-centric Continuous Integration and Continuous Development (CI/CD) workflow.
+
+Using the plugins allow you to realize the following benefits:
+* All Gateway configuration shall be stored in a Version Control System (VCS), allowing multiple policy developers to collaborate and revise, push and pull policy artifacts (including configurations) like code.
+* Enables policy developers to create build packages with all the required configurations to run a solution in the Gateway.
+* Ensures that configurations can be applied across different environments (e.g., development, testing or production) so that the Gateway solution can behave consistently regardless of environment.
 
 # Disclaimer
 The plugins described in this documentation are in still beta phase. Please use with caution and support will be provided on a best-effort basis.
