@@ -40,7 +40,7 @@ GatewayExportConfig {
 ```
 The above will make the solution directory `export/gateway/solution`. It will put the raw bundle export file in `gateway/raw-bundle.bundle`. It will put the sanitized bundle file in `gateway/sanitized-bundle.bundle`.
 
-##Entities
+## Entities
  
 ### Requiring Entities on Export
 You can require entities to export by adding them to the `GatewayExportConfig`. 
@@ -59,7 +59,7 @@ Add the following to your `GatewayExportConfig`:
     ]
  }
  ```
-###Entities Available for Export
+### Entities Available for Export
 The following entities are available:
 * [[Cassandra Connections|Entities: Cassandra Connections]]
 * [[Encapsulated Assertions|Entities: Encapsulated Assertions]]
