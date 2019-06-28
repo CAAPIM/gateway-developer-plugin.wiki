@@ -9,19 +9,19 @@ Using the plugins allow you to realize the following benefits:
 * Enables policy developers to create build packages with all the required configurations to run a solution in the Gateway.
 * Ensures that configurations can be applied across different environments (e.g., development, testing or production) so that the Gateway solution can behave consistently regardless of environment.
 
-# Disclaimer
-The plugins described in this GitHub repo and wiki are in still beta phase. Please use with caution and support will be provided on a best-effort basis.
-Bug reports are welcome and much appreciated, please add into this repository [issues](https://github.com/ca-api-gateway/gateway-developer-plugin/issues) section.
-
 ## Usage documentation
 
-Please check the following wiki pages for more details on the configurations and functionalities for each of the tools in the CA Gateway Developer tool set:
+Refer to the following wiki pages for more details on the configurations and functionalities for each of the tools in the CA Gateway Developer tool set:
 
 ### [Developer Plugin](Gateway-Developer-Plugin)
 ### [Export Plugin](Gateway-Export-Plugin)
 ### [Import Plugin](Gateway-Import-Plugin)
 
 Stay tuned for more content!
+
+# Disclaimer
+The plugins described in this GitHub repo and wiki are in still beta phase. Please use with caution and support will be provided on a best-effort basis.
+Bug reports are welcome and much appreciated, please add into this repository [issues](https://github.com/ca-api-gateway/gateway-developer-plugin/issues) section.
 
 # Getting Started
 We recommend that you give the Developer plugin a try first. In order to use this plugin add the following you your gradle file:
