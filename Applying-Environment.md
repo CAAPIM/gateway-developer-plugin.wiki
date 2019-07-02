@@ -1,7 +1,7 @@
 #### Table of Contents
-[About Environments](#about-environments)
-[Providing Environment to the Gateway](#providing-environment-to-a-gateway)
-[Providing Environment Using Gradle Configuration](#providing-environment-using-gradle-configuration)
+* [About Environments](#about-environments)
+* [Providing Environment to the Gateway](#providing-environment-to-a-gateway)
+* [Providing Environment Using Gradle Configuration](#providing-environment-using-gradle-configuration)
 
 # About Environments
 When a deployment package is built it contains the behavior and static configurations to be applied to a Gateway. Because the configuration is static, you can think of it as code.
