@@ -1,8 +1,8 @@
 #### Table of Contents
 * [About Environments](#about-environments)
 * [Providing Environment to the Gateway](#providing-environment-to-a-gateway)
-* * [Using Environment Variables](#providing-environment-via-environment-variables)
-* * [Using Files on Disk](#providing-environment-via-files-on-disk)
+ * [Using Environment Variables](#providing-environment-via-environment-variables)
+ * [Using Files on Disk](#providing-environment-via-files-on-disk)
 * [Providing Environment Using Gradle Configuration](#providing-environment-using-gradle-configuration)
 
 # About Environments
