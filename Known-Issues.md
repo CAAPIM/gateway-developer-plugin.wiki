@@ -1,1 +1,0 @@
-There are no known issues at the moment. Please reach to CA/Broadcom support if there are any problems.
