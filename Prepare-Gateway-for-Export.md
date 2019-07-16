@@ -1,3 +1,4 @@
 1. All entities are referred by name, so please make sure you have unique names for all entities.
 2. Make sure folders, policy names and entity names do not have spaces or [blacklisted characters](https://github.com/CAAPIM/gateway-developer-plugin/wiki/Gateway-Export-Plugin#blacklist-characters) in them, replace them with supported characters.
    1. Make sure to update references like policies, which were using those entities, to use new entities.
+3. We do not support policies, services and entities stored on root level. Repository can't be modularized if things are stored on root level. It is always recommended to move things under folder. Which will be mapped to a module under gradle repo.
