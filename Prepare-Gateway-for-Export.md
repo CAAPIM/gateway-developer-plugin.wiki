@@ -1,3 +1,3 @@
 1. All entities are referred by name, so please make sure you have unique names for all entities.
-2. Make sure entity names do not have spaces in them, replace them with supported characters.
-  a. Make sure to update references like policies, which were using those entities, to use new entities.
+2. Make sure folders, policy names and entity names do not have spaces or [blacklisted characters](https://github.com/CAAPIM/gateway-developer-plugin/wiki/Gateway-Export-Plugin#blacklist-characters) in them, replace them with supported characters.
+   1. Make sure to update references like policies, which were using those entities, to use new entities.
