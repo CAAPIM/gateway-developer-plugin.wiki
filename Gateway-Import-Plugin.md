@@ -1,3 +1,5 @@
+Note: The [import plugin](https://github.com/CAAPIM/gateway-developer-plugin/tree/master/gateway-import-plugin) is not available for [beta-release users](https://github.com/CAAPIM/APIM-Gateway-Developer-Tools#about-the-beta-release). Availability to be announced. 
+
 ##### Table of Contents  
 - [Setting Gateway Import Connection Properties](#setting-gateway-import-connection-properties)
 - [Using the Gateway Import Plugin](#using-the-gateway-import-plugin)
