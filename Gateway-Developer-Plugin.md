@@ -82,6 +82,15 @@ Note that the `ext: 'bundle'` is required to specify that the bundle file extens
 Policies within the dependency bundle can be overridden by local policies in the repository. 
 As an example if there is a policy under 'my-bundle/my-bundle-extension' in the repository, it will take precedence over the policy in 'my-bundle'.
 
+To add a dependency on a bundle produced by another module within the same repo, you can add the below in build.gradle file in the desired module.
+In this example, PolicyFolder1 and PolicyFolder2 are 2 gradle modules and the module containing the below build.gradle file, has dependency on 'PolicyFolder1' and 'PolicyFolder2' bundles. 
+```groovy
+   dependencies {
+    bundle project(':PolicyFolder1')
+    bundle project(':PolicyFolder2')
+   }
+```
+
 ## Adding Assertion Dependencies
 You can depend on other assertions by adding a dependency. For example:
 
