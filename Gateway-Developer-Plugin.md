@@ -85,10 +85,10 @@ As an example if there is a policy under 'my-bundle/my-bundle-extension' in the 
 To add a dependency on a bundle produced by another module within the same repo, you can add the below in build.gradle file in the desired module.
 In this example, PolicyFolder1 and PolicyFolder2 are 2 gradle modules and the module containing the below build.gradle file, has dependency on 'PolicyFolder1' and 'PolicyFolder2' bundles. 
 ```groovy
-   dependencies {
-    bundle project(':PolicyFolder1')
-    bundle project(':PolicyFolder2')
-   }
+dependencies {
+   bundle project(':PolicyFolder1')
+   bundle project(':PolicyFolder2')
+}
 ```
 
 ## Adding Assertion Dependencies
