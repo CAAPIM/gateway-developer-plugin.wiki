@@ -1,3 +1,6 @@
+For information about API Gateway Policy Plugin, see [TechDocs.](https://techdocs.broadcom.com/content/broadcom/techdocs/us/en/ca-enterprise-software/layer7-api-management/gateway-policy-plugin/1-0.html?)
+<!---
+
 ##### Table of Contents  
 - [Specifying Gateway Export and Gateway Connection Properties](#specifying-gateway-export-and-gateway-connection-properties)
 - [Using the Gateway Export Plugin](#using-the-gateway-export-plugin)  
@@ -119,3 +122,4 @@ There is a blacklist of characters for policy names that will be converted into 
 | \0 or null |
 
 As an example, expect a policy name like "example/:service/<name" to become "example-service-name". Any duplicates after conversion will return an error "Error -> Duplicate name found while exporting string with invalid characters: ".
+--->
