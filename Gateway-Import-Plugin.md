@@ -1,3 +1,6 @@
+For information about API Gateway Policy Plugin, see [TechDocs.](https://techdocs.broadcom.com/content/broadcom/techdocs/us/en/ca-enterprise-software/layer7-api-management/gateway-policy-plugin/1-0.html?)
+<!---
+
 Note: The [import plugin](https://github.com/CAAPIM/gateway-developer-plugin/tree/master/gateway-import-plugin) is not available for [beta-release](https://github.com/CAAPIM/APIM-Gateway-Developer-Tools#about-the-beta-release) users. Availability to be announced. 
 
 ##### Table of Contents  
@@ -41,3 +44,4 @@ project.afterEvaluate {
 ## Sample
 
 This [link](https://github.com/ca-api-gateway-examples/gateway-developer-example/blob/master/deployment/build.gradle) point to an example of usage mixing the import task with the environment configuration. In this example, it's possible to see usage for building a bundle, applying environment and uploading to an existing gateway instance.
+--->
