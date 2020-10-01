@@ -1,3 +1,5 @@
+For information about API Gateway Policy Plugin, see [TechDocs.](https://techdocs.broadcom.com/content/broadcom/techdocs/us/en/ca-enterprise-software/layer7-api-management/gateway-policy-plugin/1-0.html?)
+<!---
 ##### Table of Contents  
 - [About This Wiki](#about-this-wiki)
 - [Dive Deeper](#dive-deeper)
@@ -60,3 +62,4 @@ GatewayConnection {
 After this is added run `./gradlew build` in order to build a bundle and deployment package from a gateway solution located in `src/main/Gateway`. 
 The build will result in a deployment bundle and a deployment package in `build/gateway`.
 Run `gradle export` in order to export a gateway solution into `src/main/Gateway`.
+--->
