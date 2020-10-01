@@ -1,3 +1,5 @@
+For information about API Gateway Policy Plugin, see [TechDocs.](https://techdocs.broadcom.com/content/broadcom/techdocs/us/en/ca-enterprise-software/layer7-api-management/gateway-policy-plugin/1-0.html?)
+<!---
 ##### Table of Contents  
 - [What Gets Built](#what-gets-built)
 - [Dealing with Environment Configuration](#dealing-with-environment-configuration)
@@ -131,3 +133,4 @@ GatewaySourceConfig {
     ]
 }
 ```
+--->
