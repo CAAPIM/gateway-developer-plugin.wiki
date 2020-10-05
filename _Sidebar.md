@@ -1,5 +1,0 @@
-### [Home](Home)
-### [Developer Plugin](Gateway-Developer-Plugin)
-### [Export Plugin](Gateway-Export-Plugin)
-### [Import Plugin](Gateway-Import-Plugin)
-### [Applying Environment](Applying-Environment)
